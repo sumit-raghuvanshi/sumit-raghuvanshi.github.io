@@ -841,6 +841,9 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const isDark = theme === 'dark';
 
+  // Fixed Navbar Frosted Glass Scroll State
+  const [isScrolled, setIsScrolled] = useState(false);
+
   // Browser Full-Screen State
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -878,6 +881,16 @@ export default function App() {
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
+
+  // Detect scroll position to trigger frosted glass morphism on fixed navbar
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -1263,14 +1276,18 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          FULL-WIDTH RESPONSIVE GLASS-PILL NAVBAR + FULLSCREEN & THEME TOGGLES
+          FIXED GLASS-PILL NAVBAR + SCROLL FROSTED GLASS MORPHISM
          ===================================================================== */}
-      <header className="sticky top-3 z-40 w-full px-3 sm:px-6 lg:px-10 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-40 w-full pt-3 px-3 sm:px-6 lg:px-10 pointer-events-none">
         <div
-          className={`w-full max-w-[1600px] mx-auto pointer-events-auto backdrop-blur-xl border rounded-full px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3 transition-colors duration-300 ${
-            isDark
-              ? 'bg-[#0D0D0D]/85 border-white/12 shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
-              : 'bg-white/90 border-black/12 shadow-[0_12px_32px_rgba(17,17,17,0.08)]'
+          className={`w-full max-w-[1600px] mx-auto pointer-events-auto rounded-full px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3 border transition-all duration-300 ${
+            isScrolled
+              ? isDark
+                ? 'bg-[#0B0B0B]/65 backdrop-blur-2xl backdrop-saturate-150 border-white/20 shadow-[0_18px_48px_rgba(0,0,0,0.75)] ring-1 ring-white/10'
+                : 'bg-white/65 backdrop-blur-2xl backdrop-saturate-150 border-black/15 shadow-[0_16px_40px_rgba(17,17,17,0.12)] ring-1 ring-black/5'
+              : isDark
+              ? 'bg-[#0D0D0D]/85 backdrop-blur-md border-white/12 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+              : 'bg-white/90 backdrop-blur-md border-black/12 shadow-[0_10px_28px_rgba(17,17,17,0.06)]'
           }`}
         >
           {/* Brand Monogram + Live Status Dot */}
@@ -1419,10 +1436,10 @@ export default function App() {
         {/* Collapsible Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden w-full max-w-[1600px] mx-auto mt-2 pointer-events-auto rounded-3xl border p-4 shadow-2xl backdrop-blur-xl transition-colors ${
+            className={`lg:hidden w-full max-w-[1600px] mx-auto mt-2 pointer-events-auto rounded-3xl border p-4 shadow-2xl backdrop-blur-2xl transition-colors ${
               isDark
-                ? 'bg-[#101010]/95 border-white/15 text-white'
-                : 'bg-white/95 border-black/15 text-[#111111]'
+                ? 'bg-[#101010]/85 border-white/15 text-white'
+                : 'bg-white/85 border-black/15 text-[#111111]'
             }`}
           >
             <div className="grid grid-cols-2 gap-2">
@@ -1530,7 +1547,7 @@ export default function App() {
           VIEW 2: DEDICATED STANDALONE POETRY PAGE ('poetry')
          ===================================================================== */}
       {activePage === 'poetry' ? (
-        <main className="w-full min-h-screen -mt-16 pt-16">
+        <main className="w-full min-h-screen pt-20">
           {/* Full-Bleed Crimson Kavi Masthead */}
           <section className="hero-crimson-surface w-full py-14 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-white/15">
             <div className="max-w-[1600px] mx-auto">
@@ -1667,13 +1684,13 @@ export default function App() {
         /* =====================================================================
            VIEW 1: MAIN ENGINEERING PORTFOLIO PAGE ('portfolio')
            ===================================================================== */
-        <main className="w-full -mt-16 pt-16">
+        <main className="w-full pt-20">
           {/* ===================================================================
               1. HERO SECTION — FULL-VIEWPORT CRIMSON EDITORIAL MASTHEAD
              =================================================================== */}
-          <section className="hero-crimson-surface relative w-full min-h-[100svh] flex flex-col justify-between py-10 sm:py-14 px-4 sm:px-8 lg:px-12 border-b border-white/15">
+          <section className="hero-crimson-surface relative w-full min-h-[calc(100svh-5rem)] flex flex-col justify-between py-10 sm:py-14 px-4 sm:px-8 lg:px-12 border-b border-white/15">
             {/* Top Role Metadata Strip */}
-            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/95 pt-4">
+            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/95">
               <span>MCA &apos;26 • GRAPHIC ERA HILL UNIVERSITY</span>
               <span className="hidden md:inline">•</span>
               <span>CHAMBA, HIMACHAL PRADESH, INDIA</span>
@@ -1761,7 +1778,7 @@ export default function App() {
              =================================================================== */}
           <section
             id="domains"
-            className={`w-full border-b py-14 sm:py-20 px-4 sm:px-8 lg:px-12 transition-colors ${altSectionSurface}`}
+            className={`w-full border-b py-14 sm:py-20 px-4 sm:px-8 lg:px-12 transition-colors scroll-mt-24 ${altSectionSurface}`}
           >
             <div className="max-w-[1600px] mx-auto">
               {/* Top Domain Lens Switcher Header & Pills */}
@@ -1935,7 +1952,7 @@ export default function App() {
              =================================================================== */}
           <section
             id="about"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b ${borderDivider}`}
+            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-start">
               <div className="lg:col-span-6">
@@ -2072,7 +2089,7 @@ export default function App() {
              =================================================================== */}
           <section
             id="expertise"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b ${borderDivider}`}
+            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
               <div>
@@ -2173,7 +2190,7 @@ export default function App() {
             {/* Competitive Programming & LeetCode Spotlight Card */}
             <div
               id="leetcode"
-              className={`mt-14 sm:mt-16 border rounded-3xl p-5 sm:p-10 transition-colors ${
+              className={`mt-14 sm:mt-16 border rounded-3xl p-5 sm:p-10 transition-colors scroll-mt-24 ${
                 isDark
                   ? 'bg-gradient-to-br from-[#131313] to-[#0B0B0B] border-white/15'
                   : 'bg-white border-black/10 shadow-[0_12px_36px_rgba(17,17,17,0.06)]'
@@ -2286,7 +2303,7 @@ export default function App() {
              =================================================================== */}
           <section
             id="projects"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b ${borderDivider}`}
+            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
               <div>
