@@ -29,23 +29,29 @@ import {
   Moon,
   Menu,
   Maximize2,
-  Minimize2
+  Minimize2,
+  Terminal,
+  Activity,
+  Server
 } from 'lucide-react';
 
 /**
- * Custom Inline Styles for Full-Screen Edge-to-Edge Reset,
- * Kinetic Whip Transitions, Marquee & Editorial Typography
+ * Custom Inline Styles:
+ * - Uses `overflow-x: clip` on html, body, #root to eliminate mobile horizontal overflow & hairline white edges
+ * - Defines Playfair Display, Space Grotesk & JetBrains Mono editorial typography
+ * - Includes kinetic whip-snap character animations and seamless dual-row marquee
  */
 const EDITORIAL_STYLES = `
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
   html, body, #root {
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
     min-height: 100vh;
     margin: 0 !important;
     padding: 0 !important;
-    overflow-x: hidden;
+    overflow-x: clip !important;
+    scroll-behavior: smooth;
   }
 
   .font-serif-display {
@@ -71,6 +77,7 @@ const EDITORIAL_STYLES = `
     align-items: center;
     white-space: nowrap;
     perspective: 1200px;
+    max-width: 100%;
   }
 
   .whip-char {
@@ -81,17 +88,26 @@ const EDITORIAL_STYLES = `
     transition: color 0.25s ease, text-shadow 0.25s ease;
   }
 
+  @media (max-width: 640px) {
+    .whip-word {
+      max-width: 100%;
+    }
+    .whip-char {
+      letter-spacing: -0.03em;
+    }
+  }
+
   @keyframes whipSnapIn {
     0% {
       opacity: 0;
-      transform: translate3d(32px, 20px, 0) skewX(-26deg) scaleY(1.24);
+      transform: translate3d(24px, 16px, 0) skewX(-22deg) scaleY(1.18);
     }
     55% {
       opacity: 1;
-      transform: translate3d(-6px, -3px, 0) skewX(10deg) scaleY(0.94);
+      transform: translate3d(-4px, -2px, 0) skewX(8deg) scaleY(0.95);
     }
     80% {
-      transform: translate3d(2px, 1px, 0) skewX(-4deg) scaleY(1.02);
+      transform: translate3d(2px, 1px, 0) skewX(-3deg) scaleY(1.01);
     }
     100% {
       opacity: 1;
@@ -104,10 +120,10 @@ const EDITORIAL_STYLES = `
       transform: translate3d(0, 0, 0) skewX(0deg) scaleY(1);
     }
     28% {
-      transform: translate3d(-5px, -10px, 0) skewX(-20deg) scaleY(1.2);
+      transform: translate3d(-4px, -8px, 0) skewX(-16deg) scaleY(1.15);
     }
     62% {
-      transform: translate3d(4px, 3px, 0) skewX(10deg) scaleY(0.94);
+      transform: translate3d(3px, 2px, 0) skewX(8deg) scaleY(0.95);
     }
     100% {
       transform: translate3d(0, 0, 0) skewX(0deg) scaleY(1);
@@ -151,7 +167,7 @@ const EDITORIAL_STYLES = `
 `;
 
 /**
- * Interactive Character-by-Character Whip Transition Component
+ * Interactive Character-by-Character Whip Typography Component
  */
 function WhipText({ word, replaySeed = 0, secondWordClass = '' }) {
   const [flickMap, setFlickMap] = useState({});
@@ -172,7 +188,7 @@ function WhipText({ word, replaySeed = 0, secondWordClass = '' }) {
           return (
             <span
               key={`${replaySeed}-space-${idx}`}
-              className="inline-block w-[0.26em]"
+              className="inline-block w-[0.24em]"
               aria-hidden="true"
             >
               &nbsp;
@@ -191,7 +207,7 @@ function WhipText({ word, replaySeed = 0, secondWordClass = '' }) {
             onMouseEnter={() => triggerCharFlick(idx)}
             onClick={() => triggerCharFlick(idx)}
             style={{
-              animationDelay: flickCount > 0 ? '0ms' : `${idx * 32}ms`
+              animationDelay: flickCount > 0 ? '0ms' : `${idx * 28}ms`
             }}
             className={`whip-char ${animClass} ${
               isSecondWordChar ? secondWordClass : ''
@@ -206,7 +222,7 @@ function WhipText({ word, replaySeed = 0, secondWordClass = '' }) {
 }
 
 /**
- * Bespoke Technical Domain Inline SVG Schematics
+ * Custom Inline SVG Architecture Schematics
  */
 function DomainSchematic({ domainId }) {
   switch (domainId) {
@@ -394,17 +410,17 @@ function DomainSchematic({ domainId }) {
 }
 
 /**
- * 6 Specialized Career Tracks / Domain Lenses extracted from Sumit Raghuvanshi's Resumes
+ * 6 Specialized Career Tracks
  */
 const CAREER_DOMAINS = [
   {
     id: 'ALL',
-    shortLabel: 'ALL TRACKS',
+    shortLabel: 'ALL',
     roleTitle: 'Full-Spectrum Engineer',
     headline: 'FULL-SPECTRUM SYSTEMS ENGINEER | NETWORKS, DATA, BACKEND, AI & 3D',
     heroBadge: 'MCA 2026 • NETWORKS • DATA PIPELINES • FULL-STACK • AI/RAG • UE5',
     summary:
-      'MCA graduate (2026) combining 24/7 Network & NOC operations discipline, distributed ETL/ELT data engineering (PySpark/Kafka/Airflow), Java/Spring Boot & Next.js full-stack development, grounded Hybrid RAG systems, and 4.5+ years of 3D/Unreal Engine 5 production.',
+      'MCA graduate (2026) combining 24×7 Network & NOC operations discipline, distributed ETL/ELT data engineering (PySpark/Kafka/Airflow), Java/Spring Boot & Next.js full-stack development, grounded Hybrid RAG systems, and 4.5+ years of 3D/Unreal Engine 5 production.',
     credentials: [
       'MCA (2026) & BCA (2024) — Graphic Era Hill University, Dehradun',
       'CCNA Networking Fundamentals • AWS Cloud Practitioner • CLLMSP Security',
@@ -414,7 +430,7 @@ const CAREER_DOMAINS = [
       {
         title: 'Network & NOC Operations',
         detail:
-          'CCNA networking fundamentals, TCP/IP, DNS/DHCP, P1/P2 severity classification, bridge-call escalation, SLA adherence, and root-cause log analysis.'
+          'CCNA networking fundamentals, TCP/IP, DNS/DHCP, P1/P2 severity classification, ServiceNow & Active Directory, ITIL workflows, bridge-call escalation, and root-cause log analysis.'
       },
       {
         title: 'Distributed Data & Backend Systems',
@@ -429,39 +445,39 @@ const CAREER_DOMAINS = [
     ],
     stack: [
       'TCP/IP & CCNA',
+      'ServiceNow & ITIL',
+      'Active Directory',
       'Python & PySpark',
-      'Apache Kafka & Airflow',
+      'Kafka & Airflow',
       'Java & Spring Boot',
-      'Next.js & Socket.io',
       'Hybrid RAG (CLLMSP)',
-      'Unreal Engine 5 (C++)',
-      'PostgreSQL & AWS S3'
+      'Unreal Engine 5'
     ],
     priorityProjects: ['praman-rag', 'sentinellake', 'sangeet', 'ue5-combat', 'verzeo-api']
   },
   {
     id: 'NOC',
-    shortLabel: 'NETWORK / NOC',
+    shortLabel: 'NOC & NETWORK SUPPORT',
     roleTitle: 'Network & NOC Support Engineer',
-    headline: 'NETWORK PRODUCT SUPPORT ENGINEER | NOC & 24/7 OPERATIONS',
-    heroBadge: 'CCNA CERTIFIED • TCP/IP • P1/P2 TRIAGE • SLA & RCA OPERATIONS',
+    headline: 'NETWORK & NOC PRODUCT SUPPORT ENGINEER | 24×7 OPERATIONS',
+    heroBadge: 'CCNA CERTIFIED • TCP/IP • SERVICENOW • ACTIVE DIRECTORY • ITIL',
     summary:
-      'MCA graduate (2026) targeting Network Product Support & NOC roles with CCNA networking fundamentals (TCP/IP, IP addressing, subnetting, DNS/DHCP, HTTP/HTTPS, routing & switching, LAN/WAN, Voice/Video/Optical awareness) and structured incident management.',
+      'MCA graduate (2026) targeting Network Product Support & NOC roles in Noida/Delhi NCR or Remote with CCNA fundamentals (TCP/IP, subnetting, DNS/DHCP, HTTP/HTTPS, LAN/WAN), ServiceNow ticketing, Active Directory, ITIL incident lifecycle, and 24×7 rotational shift readiness.',
     credentials: [
       'The Complete Networking Fundamentals Course (CCNA) — Verified',
-      '24/7 Operations Readiness: P1/P2 Escalation, Bridge Calls & SLA Triage',
-      'Hands-on Backend, API, Database & Distributed Pipeline Failure RCA'
+      '24×7 Rotational Shift Readiness: P1/P2 Escalation, Bridge Calls & SLA Triage',
+      'ServiceNow, Active Directory, ITIL Incident Management & Log RCA'
     ],
     pillars: [
       {
-        title: '24/7 Incident & SLA Triage',
+        title: '24×7 Incident & SLA Triage (ITIL)',
         detail:
-          'Alarm & event correlation, P1/P2 severity classification, bridge-call coordination, impact assessment, ticket lifecycle documentation, and escalation workflows.'
+          'Alarm & event correlation, P1/P2 severity classification, bridge-call coordination, ServiceNow ticket lifecycle documentation, and SLA-compliant escalation workflows.'
       },
       {
         title: 'Network & Protocol Diagnostics',
         detail:
-          'TCP/IP packet flow, subnetting, DNS/DHCP resolution, HTTP/HTTPS status tracing, LAN/WAN connectivity checks, and log/RCA analysis.'
+          'TCP/IP packet flow, subnetting, DNS/DHCP resolution, HTTP/HTTPS status tracing, LAN/WAN connectivity checks, and Active Directory troubleshooting.'
       },
       {
         title: 'Service & Pipeline Reliability',
@@ -471,24 +487,24 @@ const CAREER_DOMAINS = [
     ],
     stack: [
       'TCP/IP',
-      'DNS/DHCP',
+      'DNS / DHCP',
       'CCNA',
+      'ServiceNow',
+      'Active Directory',
+      'ITIL',
       'P1/P2 Triage',
-      'SLA & Escalation',
-      'RCA & Logs',
-      'Linux/Windows',
-      'ServiceNow/ITIL'
+      'Linux / Windows'
     ],
     priorityProjects: ['sentinellake', 'praman-rag', 'verzeo-api', 'sangeet', 'ue5-combat']
   },
   {
     id: 'DATA',
-    shortLabel: 'DATA ENGINEER',
+    shortLabel: 'DATA ENGINEERING',
     roleTitle: 'Data Engineer',
     headline: 'DATA ENGINEER | PYTHON, PYSPARK, AIRFLOW, KAFKA & AWS S3',
     heroBadge: 'ETL/ELT PIPELINES • PYSPARK • APACHE KAFKA • AIRFLOW • AWS S3',
     summary:
-      'Hands-on data engineering experience building production-style automated ETL/ELT pipelines with Python, PySpark, Apache Airflow, Apache Kafka, PostgreSQL, and AWS S3—focusing on ingestion, normalization, enrichment, deduplication, and self-healing observability.',
+      'Hands-on data engineering experience building automated ETL/ELT pipelines with Python, PySpark, Apache Airflow, Apache Kafka, PostgreSQL, and AWS S3—focusing on ingestion, normalization, deduplication, and self-healing observability.',
     credentials: [
       'SentinelLake Threat Data Platform — 4-Month End-to-End Lakehouse Build',
       'Top SQL 50 Badge on LeetCode — Complex Joins, Window Functions & Tuning',
@@ -525,9 +541,9 @@ const CAREER_DOMAINS = [
   },
   {
     id: 'SDE',
-    shortLabel: 'SOFTWARE ENG (SDE)',
-    roleTitle: 'Associate Software Engineer (Full-Stack)',
-    headline: 'ASSOCIATE SOFTWARE ENGINEER | JAVA, SPRING BOOT, NEXT.JS & SQL',
+    shortLabel: 'FULL-STACK & BACKEND',
+    roleTitle: 'Full-Stack & Backend Engineer',
+    headline: 'FULL-STACK & BACKEND ENGINEER | JAVA, SPRING BOOT, NEXT.JS & SQL',
     heroBadge: 'JAVA & SPRING BOOT • NEXT.JS • SOCKET.IO • 260+ LEETCODE',
     summary:
       'End-to-end software engineer experienced across requirements analysis, REST API design, real-time WebSocket architectures, relational database modeling, and agile Git workflows—backed by 260+ solved LeetCode DSA/SQL problems.',
@@ -545,12 +561,12 @@ const CAREER_DOMAINS = [
       {
         title: 'Real-Time Full-Stack Systems',
         detail:
-          'Next.js/React + TypeScript interfaces paired with Socket.io event-driven WebSockets, Redis state sync, and Turborepo monorepos.'
+          'Next.js/React + TypeScript interfaces paired with Socket.io event-driven WebSockets, Redis state sync, and Prisma ORM.'
       },
       {
         title: 'Database Engineering & DSA',
         detail:
-          'PostgreSQL & MySQL relational schema design, Prisma ORM migrations, query optimization (Top SQL 50), and C++/Java algorithmic problem solving.'
+          'PostgreSQL & MySQL relational schema design, query optimization (Top SQL 50), and C++/Java algorithmic problem solving.'
       }
     ],
     stack: [
@@ -567,9 +583,9 @@ const CAREER_DOMAINS = [
   },
   {
     id: 'AIML',
-    shortLabel: 'AI/ML & RAG',
-    roleTitle: 'AI/ML & LLM Security Engineer',
-    headline: 'AI/ML SUPPORT & RAG SYSTEMS ENGINEER | HYBRID RAG & CLLMSP',
+    shortLabel: 'AI / RAG SYSTEMS',
+    roleTitle: 'AI / RAG Systems Engineer',
+    headline: 'AI / RAG SYSTEMS ENGINEER | HYBRID RAG & LLM SECURITY (CLLMSP)',
     heroBadge: 'CERTIFIED LLM SECURITY (CLLMSP) • HYBRID RAG • FASTAPI',
     summary:
       'Certified LLM Security Professional (CLLMSP) building grounded Hybrid RAG pipelines, citation-verified retrieval engines, and Python cloud workflows with rigorous prompt-injection defense and observability.',
@@ -614,10 +630,10 @@ const CAREER_DOMAINS = [
     headline: '3D ARTIST & UNREAL ENGINE 5 DEVELOPER | C++, BLUEPRINTS & BLENDER',
     heroBadge: '4.5+ YRS FREELANCE 3D • UNREAL ENGINE 5 (C++) • BLENDER & MAYA',
     summary:
-      '4.5+ years (Aug 2021 – Mar 2026) of freelance 3D production and Unreal Engine 5 gameplay engineering—delivering modular C++/Blueprint mechanics, AI behavior trees, PBR asset optimization, and photorealistic visualization.',
+      '4.5+ years of freelance 3D production and Unreal Engine 5 gameplay engineering—delivering modular C++/Blueprint mechanics, AI behavior trees, PBR asset optimization, and photorealistic visualization.',
     credentials: [
       'Game Developer — Unreal Engine Jaipur (C++ & Blueprints Gameplay/AI)',
-      'Freelance 3D Artist (Aug 2021 – Mar 2026) — Blender, Maya & Substance',
+      'Freelance 3D Artist (4.5+ Years) — Blender, Maya & Substance Painter',
       '60+ FPS Scene Profiling, Lighting Optimization & Game-Ready PBR Assets'
     ],
     pillars: [
@@ -634,7 +650,7 @@ const CAREER_DOMAINS = [
       {
         title: 'PBR Modeling & Visualization',
         detail:
-          'Hard-surface/environment modeling, UV unwrapping, PBR texturing (Blender, Maya, 3ds Max, Substance Painter), and disciplined version control.'
+          'Hard-surface/environment modeling, UV unwrapping, PBR texturing (Blender, Maya, Substance Painter), and disciplined version control.'
       }
     ],
     stack: [
@@ -659,10 +675,10 @@ const DOMAIN_PILLARS = [
     id: 'noc',
     num: '01',
     title: 'Network & NOC Ops',
-    subtitle: 'TCP/IP • DNS/DHCP • P1/P2 Incident Triage',
+    subtitle: 'CCNA • TCP/IP • DNS/DHCP • ServiceNow • ITIL',
     summary:
-      'Foundational command of computer networking, subnetting, routing/switching, HTTP/HTTPS, alarm & event triage, severity classification, SLA adherence, and bridge-call escalation workflows for 24/7 operations.',
-    tags: ['TCP/IP & Subnetting', 'DNS / DHCP', 'P1/P2 Triage', 'Linux Networking', 'Root-Cause Analysis']
+      'Foundational command of computer networking, subnetting, routing/switching, HTTP/HTTPS, ServiceNow ticketing, Active Directory, ITIL incident lifecycle, P1/P2 severity triage, and bridge-call escalation workflows for 24×7 rotational operations.',
+    tags: ['TCP/IP & CCNA', 'DNS / DHCP', 'ServiceNow & ITIL', 'Active Directory', 'Root-Cause Analysis']
   },
   {
     id: 'backend',
@@ -679,7 +695,7 @@ const DOMAIN_PILLARS = [
     title: 'Unreal Engine 5 Dev',
     subtitle: 'C++ • Blueprints • AI Behavior Trees',
     summary:
-      'Gameplay systems engineering at Unreal Engine Jaipur: modular character locomotion, combat mechanics, AI behavior trees, physics interactions, and rendering/lighting profiling for consistent frame rates.',
+      'Gameplay systems engineering at Unreal Engine Jaipur: modular character locomotion, combat mechanics, AI behavior trees, physics interactions, and rendering/lighting profiling for consistent 60 FPS frame rates.',
     tags: ['Unreal Engine 5', 'C++ & Blueprints', 'AI Behavior Trees', 'Frame Profiling', 'Combat Systems']
   },
   {
@@ -739,24 +755,24 @@ const PROJECTS = [
   {
     id: 'ue5-combat',
     num: '04',
-    name: 'Unreal Engine 5 Gameplay & AI',
-    category: 'REAL-TIME C++ & BLUEPRINTS SYSTEMS',
+    name: 'Unreal Engine 5 & 3D Production',
+    category: 'REAL-TIME C++, BLUEPRINTS & 4.5+ YRS 3D',
     status: 'SHIPPED DEMO',
     repoUrl: 'https://github.com/sumit-raghuvanshi',
     description:
-      'Engineered modular player movement, combo combat systems, enemy AI behavior trees, and audio/physics triggers in UE5 during tenure at Unreal Engine Jaipur, optimizing draw calls and lighting for 60 FPS stability.',
-    stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'Behavior Trees', 'Performance Profiling']
+      'Engineered modular player movement, combo combat systems, enemy AI behavior trees, and PBR asset optimization in UE5, Blender, and Maya across 4.5+ years of freelance and studio production.',
+    stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'Blender & Maya', 'Performance Profiling']
   },
   {
     id: 'verzeo-api',
     num: '05',
-    name: 'Verzeo Spring Boot Core API',
-    category: 'ENTERPRISE JAVA BACKEND & MYSQL',
+    name: 'Verzeo Backend & Defect Triage',
+    category: 'JAVA SPRING BOOT API & ROOT-CAUSE RCA',
     status: 'COMPLETED',
     repoUrl: 'https://github.com/sumit-raghuvanshi',
     description:
-      'Developed and tested modular Java/Spring Boot REST endpoints integrated with normalized MySQL tables, conducting systematic defect reproduction, SQL query validation, and technical root-cause documentation.',
-    stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'JSON', 'Git']
+      'Developed and tested modular Java/Spring Boot REST endpoints integrated with normalized MySQL tables during Verzeo internship, conducting systematic defect reproduction, SQL validation, and technical RCA documentation.',
+    stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Defect Triage & RCA', 'Git']
   }
 ];
 
@@ -829,11 +845,10 @@ const POEMS = [
 ];
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Domains', href: '#domains' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'LeetCode', href: '#leetcode' }
+  { label: 'Tracks', href: '#tracks' },
+  { label: 'Profile', href: '#about' },
+  { label: 'Matrix & Sim', href: '#matrix' },
+  { label: 'Builds', href: '#projects' }
 ];
 
 export default function App() {
@@ -841,7 +856,7 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const isDark = theme === 'dark';
 
-  // Fixed Navbar Frosted Glass Scroll State
+  // Fixed Navbar Frosted Glass Scroll State (`window.scrollY > 24`)
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Browser Full-Screen State
@@ -853,14 +868,15 @@ export default function App() {
   // Standalone Page View State ('portfolio' | 'poetry')
   const [activePage, setActivePage] = useState('portfolio');
 
-  // Interactive Domain Lens / Career Track State ('ALL' | 'NOC' | 'DATA' | 'SDE' | 'AIML' | '3D')
+  // Career Track Switcher State ('ALL' | 'NOC' | 'DATA' | 'SDE' | 'AIML' | '3D')
   const [activeDomainId, setActiveDomainId] = useState('ALL');
 
   // Whip Replay Seed
   const [replaySeed, setReplaySeed] = useState(0);
 
-  // Interactive Accordion & Project Simulator States
+  // Interactive Accordion & Diagnostic Simulator States
   const [openAccordion, setOpenAccordion] = useState(0);
+  const [simMode, setSimMode] = useState('noc'); // 'noc' | 'rag' | 'pipeline'
   const [selectedProjectId, setSelectedProjectId] = useState('praman-rag');
   const [simTick, setSimTick] = useState(0);
   const [simFaultInjected, setSimFaultInjected] = useState(false);
@@ -869,11 +885,11 @@ export default function App() {
   const [poemFilter, setPoemFilter] = useState('ALL');
   const [copiedId, setCopiedId] = useState(null);
 
-  // Sleek Floating Pill Navbar Hover Indicator State
+  // Floating Pill Navbar Hover Indicator State
   const navContainerRef = useRef(null);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
 
-  // Interactive Hire Me Modal Box States
+  // Interactive Hire Me Modal States
   const [hireModalOpen, setHireModalOpen] = useState(false);
   const [hireTrack, setHireTrack] = useState('Network / NOC Support Engineer');
   const [hireNote, setHireNote] = useState('');
@@ -882,7 +898,7 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Detect scroll position to trigger frosted glass morphism on fixed navbar
+  // Detect scroll position (`window.scrollY > 24`) for frosted glass morphism
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24);
@@ -958,6 +974,10 @@ export default function App() {
       '3D': 2
     };
     setOpenAccordion(accordionMap[domainId] ?? 0);
+
+    if (domainId === 'NOC') setSimMode('noc');
+    else if (domainId === 'AIML') setSimMode('rag');
+    else if (domainId === 'DATA') setSimMode('pipeline');
   };
 
   // Switch between Portfolio and Dedicated Poetry Page
@@ -977,11 +997,11 @@ export default function App() {
     setTimeout(() => setCopiedId(null), 1800);
   };
 
-  // Reset simulator state when project changes
+  // Reset simulator state when mode changes
   useEffect(() => {
     setSimTick(0);
     setSimFaultInjected(false);
-  }, [selectedProjectId]);
+  }, [simMode]);
 
   // Close Hire Me Modal & Mobile Menu on Escape key
   useEffect(() => {
@@ -1030,16 +1050,16 @@ export default function App() {
   )}&body=${encodeURIComponent(
     hireNote.trim()
       ? hireNote
-      : `Hi Sumit,\n\nWe reviewed your portfolio for the ${hireTrack} role and would love to connect.\n\nBest regards,`
+      : `Hi Sumit,\n\nWe reviewed your portfolio (https://sumit-raghuvanshi.github.io/) for the ${hireTrack} role and would love to connect.\n\nBest regards,`
   )}`;
 
-  // Semantic Theme Tokens for High Contrast in Both Dark & Light Mode
+  // Semantic Theme Tokens (No stray full-width border-t/border-b lines to keep mobile rendering crisp)
   const pageSurface = isDark
     ? 'bg-[#080808] text-[#F4F4F2]'
     : 'bg-[#F7F6F2] text-[#111111]';
   const altSectionSurface = isDark
-    ? 'bg-[#0C0C0C] border-white/10'
-    : 'bg-[#EFECE6] border-black/10';
+    ? 'bg-[#0C0C0C]'
+    : 'bg-[#EFECE6]';
   const cardSurface = isDark
     ? 'bg-[#111111] border-white/12 text-white'
     : 'bg-white border-black/10 text-[#111111] shadow-[0_8px_28px_rgba(17,17,17,0.05)]';
@@ -1055,12 +1075,12 @@ export default function App() {
 
   return (
     <div
-      className={`w-full min-h-screen font-sans-body selection:bg-[#FF2A00] selection:text-white overflow-x-hidden transition-colors duration-300 ${pageSurface}`}
+      className={`w-full min-h-screen font-sans-body selection:bg-[#FF2A00] selection:text-white transition-colors duration-300 ${pageSurface}`}
     >
       <style>{EDITORIAL_STYLES}</style>
 
       {/* =====================================================================
-          DESKTOP RIGHT-EDGE SLIDE-OUT "HIRE ME" HOVER HANDLE
+          DESKTOP RIGHT-EDGE SLIDE-OUT "HIRE ME" PILL HANDLE
          ===================================================================== */}
       <button
         onClick={openHireModalWithCurrentTrack}
@@ -1081,18 +1101,18 @@ export default function App() {
           </span>
         </div>
 
-        <div className="max-w-0 opacity-0 group-hover:max-w-[185px] group-hover:opacity-100 group-hover:pr-4 transition-all duration-300 ease-out overflow-hidden whitespace-nowrap text-left">
+        <div className="max-w-0 opacity-0 group-hover:max-w-[190px] group-hover:opacity-100 group-hover:pr-4 transition-all duration-300 ease-out overflow-hidden whitespace-nowrap text-left">
           <div className="text-[11px] font-bold uppercase tracking-wider">
-            Available Now
+            Noida / NCR / Remote
           </div>
           <div className="text-[10px] font-mono-code opacity-90">
-            Click to Connect ↗
+            24×7 Shifts • Connect ↗
           </div>
         </div>
       </button>
 
       {/* =====================================================================
-          MOBILE BOTTOM-RIGHT FLOATING "HIRE ME" ACTION PILL (< md)
+          MOBILE BOTTOM-RIGHT FLOATING "HIRE ME" PILL BUTTON (< md)
          ===================================================================== */}
       <button
         onClick={openHireModalWithCurrentTrack}
@@ -1104,7 +1124,7 @@ export default function App() {
       </button>
 
       {/* =====================================================================
-          INTERACTIVE "HIRE ME" MODAL BOX (DARK & LIGHT ADAPTIVE)
+          INTERACTIVE "HIRE ME" & QUICK-COPY PORTFOLIO URL MODAL
          ===================================================================== */}
       {hireModalOpen && (
         <div
@@ -1121,7 +1141,7 @@ export default function App() {
           >
             <button
               onClick={() => setHireModalOpen(false)}
-              aria-label="Close Hire Me Box"
+              aria-label="Close Hire Me Modal"
               className={`absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
                 isDark
                   ? 'bg-white/10 hover:bg-[#FF2A00] text-white'
@@ -1133,18 +1153,54 @@ export default function App() {
 
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] sm:text-[11px] font-mono-code font-bold uppercase">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>IMMEDIATE JOINER • INDIA / REMOTE / 24×7 OPS</span>
+              <span>IMMEDIATE JOINER • NOIDA/NCR • REMOTE • 24×7 SHIFTS</span>
             </div>
 
             <h3 className="mt-3 font-serif-display text-2xl sm:text-3xl font-black">
               Hire <span className="text-[#FF2A00]">Sumit Raghuvanshi</span>
             </h3>
             <p className={`mt-1.5 text-xs sm:text-sm ${textMuted}`}>
-              MCA Graduate (2026) • Chamba, Himachal Pradesh • Ready to contribute from Day One.
+              MCA (2026) &amp; BCA (2024), Graphic Era Hill University • From Chamba, HP • Ready for Noida/Delhi NCR, Remote &amp; 24×7 rotational operations.
             </p>
 
+            {/* Quick-Copy Live Portfolio URL Bar */}
+            <div
+              className={`mt-4 p-3 rounded-2xl border flex items-center justify-between gap-2 ${innerCardSurface}`}
+            >
+              <div className="min-w-0">
+                <div
+                  className={`text-[10px] font-mono-code flex items-center gap-1 ${textSubtle}`}
+                >
+                  <ExternalLink className="w-3 h-3 text-[#FF2A00]" />
+                  <span>LIVE PORTFOLIO URL</span>
+                </div>
+                <div className="text-xs font-mono-code truncate mt-0.5 font-semibold">
+                  https://sumit-raghuvanshi.github.io/
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopyText('portfolio-url', 'https://sumit-raghuvanshi.github.io/')
+                }
+                className="px-3 py-1.5 rounded-lg text-[11px] font-mono-code font-bold bg-[#FF2A00] hover:bg-[#e02400] text-white shrink-0 transition cursor-pointer inline-flex items-center gap-1"
+              >
+                {copiedId === 'portfolio-url' ? (
+                  <>
+                    <Check className="w-3 h-3" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>Copy URL</span>
+                  </>
+                )}
+              </button>
+            </div>
+
             {/* Quick Role Track Selector */}
-            <div className="mt-5">
+            <div className="mt-4">
               <label
                 className={`block text-[10px] font-mono-code uppercase tracking-wider mb-2 ${textSubtle}`}
               >
@@ -1153,10 +1209,10 @@ export default function App() {
               <div className="flex flex-wrap gap-1.5">
                 {[
                   'Network / NOC Support Engineer',
-                  'Data Engineer (Python / Spark)',
-                  'Associate Software Engineer',
-                  'AI/ML & RAG Engineer',
-                  'Unreal Engine 5 / 3D Developer'
+                  'Data Engineer (PySpark / Kafka)',
+                  'Full-Stack & Backend Engineer',
+                  'AI / RAG Systems Engineer',
+                  '3D & Unreal Engine 5 Developer'
                 ].map((role) => (
                   <button
                     key={role}
@@ -1177,7 +1233,7 @@ export default function App() {
             </div>
 
             {/* Direct Contact Copy Cards */}
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div
                 className={`p-3 rounded-2xl border flex items-center justify-between gap-2 ${innerCardSurface}`}
               >
@@ -1235,12 +1291,43 @@ export default function App() {
               </div>
             </div>
 
+            {/* Social Profiles Quick Strip */}
+            <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono-code">
+              <a
+                href="https://github.com/sumit-raghuvanshi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3 py-1.5 rounded-xl border inline-flex items-center gap-1 hover:border-[#FF2A00] transition ${innerCardSurface}`}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3 text-[#FF2A00]" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3 py-1.5 rounded-xl border inline-flex items-center gap-1 hover:border-[#FF2A00] transition ${innerCardSurface}`}
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3 h-3 text-[#FF2A00]" />
+              </a>
+              <a
+                href="https://leetcode.com/u/Sumit_Raghuvanshi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3 py-1.5 rounded-xl border inline-flex items-center gap-1 hover:border-[#FF2A00] transition ${innerCardSurface}`}
+              >
+                <span>LeetCode (260+)</span>
+                <ArrowUpRight className="w-3 h-3 text-[#FF2A00]" />
+              </a>
+            </div>
+
             {/* Optional Quick Note Box */}
             <div className="mt-4">
               <label
                 className={`block text-[10px] font-mono-code uppercase tracking-wider mb-1.5 ${textSubtle}`}
               >
-                OPTIONAL NOTE FOR SUMIT
+                OPTIONAL MESSAGE FOR SUMIT
               </label>
               <textarea
                 rows={2}
@@ -1260,7 +1347,7 @@ export default function App() {
                 className={`inline-flex items-center gap-1.5 text-[11px] font-mono-code ${textSubtle}`}
               >
                 <MapPin className="w-3.5 h-3.5 text-[#FF2A00]" />
-                <span>Chamba, HP (IST)</span>
+                <span>Chamba, HP • Open to Noida/NCR</span>
               </span>
 
               <a
@@ -1276,7 +1363,7 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          FIXED GLASS-PILL NAVBAR + SCROLL FROSTED GLASS MORPHISM
+          1. FIXED TOP FULL-WIDTH PILL NAVBAR + SCROLL FROSTED GLASS EFFECT
          ===================================================================== */}
       <header className="fixed top-0 left-0 right-0 z-40 w-full pt-3 px-3 sm:px-6 lg:px-10 pointer-events-none">
         <div
@@ -1290,18 +1377,18 @@ export default function App() {
               : 'bg-white/90 backdrop-blur-md border-black/12 shadow-[0_10px_28px_rgba(17,17,17,0.06)]'
           }`}
         >
-          {/* Brand Monogram + Live Status Dot */}
+          {/* Brand Monogram + Crimson Dot */}
           <button
             onClick={() => navigateToPage('portfolio')}
-            className="flex items-center gap-2 text-left font-extrabold tracking-[0.12em] sm:tracking-[0.14em] text-[11px] sm:text-sm uppercase hover:text-[#FF2A00] transition cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-2 text-left font-extrabold tracking-[0.1em] sm:tracking-[0.14em] text-[11px] sm:text-sm uppercase hover:text-[#FF2A00] transition cursor-pointer whitespace-nowrap min-w-0"
           >
-            <span className="w-2 h-2 rounded-full bg-[#FF2A00] shrink-0" />
-            <span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF2A00] shrink-0 shadow-[0_0_10px_#FF2A00]" />
+            <span className="truncate">
               SUMIT <span className="text-[#FF2A00]">RAGHUVANSHI</span>
             </span>
           </button>
 
-          {/* Desktop Center Magnetic Sliding Pill Links */}
+          {/* Desktop Center Sliding Pill Links */}
           {activePage === 'portfolio' ? (
             <nav
               ref={navContainerRef}
@@ -1326,7 +1413,7 @@ export default function App() {
                   key={item.href}
                   href={item.href}
                   onMouseEnter={handleNavHover}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-[11px] font-mono-code font-semibold tracking-[0.14em] uppercase transition-colors ${
+                  className={`relative z-10 px-4 py-1.5 rounded-full text-[11px] font-mono-code font-semibold tracking-[0.14em] uppercase transition-colors ${
                     isDark
                       ? 'text-white/75 hover:text-white'
                       : 'text-[#111111]/75 hover:text-[#111111]'
@@ -1350,9 +1437,8 @@ export default function App() {
             </button>
           )}
 
-          {/* Right Action Controls: Full-Screen + Dark/Light + Poetry + Hire Me + Mobile Hamburger */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Full-Screen Toggle Button */}
+          {/* Right Controls: Full-Screen + Dark/Light + Poetry Toggle + Hire Me + Mobile Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Exit Full Screen' : 'Enter Full Screen'}
@@ -1370,7 +1456,6 @@ export default function App() {
               )}
             </button>
 
-            {/* Dark / Light Mode Toggle Button */}
             <button
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -1384,7 +1469,6 @@ export default function App() {
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            {/* Poetry Page Toggle */}
             <button
               onClick={() =>
                 navigateToPage(
@@ -1405,7 +1489,6 @@ export default function App() {
               </span>
             </button>
 
-            {/* Desktop Hire Me Pill */}
             <button
               onClick={openHireModalWithCurrentTrack}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF2A00] hover:bg-[#e02400] text-white text-[11px] font-mono-code font-bold uppercase tracking-wider transition shadow-[0_0_20px_rgba(255,42,0,0.3)] cursor-pointer"
@@ -1414,10 +1497,9 @@ export default function App() {
               <span>Hire Me</span>
             </button>
 
-            {/* Mobile Hamburger Drawer Button (< lg) */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle Navigation Menu"
+              aria-label="Toggle Mobile Navigation Drawer"
               className={`lg:hidden w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${
                 isDark
                   ? 'bg-white/8 hover:bg-white/15 border-white/12 text-white'
@@ -1433,10 +1515,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Collapsible Mobile Navigation Drawer */}
+        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden w-full max-w-[1600px] mx-auto mt-2 pointer-events-auto rounded-3xl border p-4 shadow-2xl backdrop-blur-2xl transition-colors ${
+            className={`lg:hidden w-full max-w-[1600px] mx-auto mt-2 pointer-events-auto rounded-3xl border p-4 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 transition-colors ${
               isDark
                 ? 'bg-[#101010]/85 border-white/15 text-white'
                 : 'bg-white/85 border-black/15 text-[#111111]'
@@ -1508,30 +1590,6 @@ export default function App() {
               </button>
 
               <button
-                onClick={() => {
-                  toggleFullscreen();
-                  setMobileMenuOpen(false);
-                }}
-                className={`col-span-2 px-3.5 py-2.5 rounded-xl text-xs font-mono-code font-bold uppercase tracking-wider text-left flex items-center gap-2 cursor-pointer ${
-                  isDark
-                    ? 'bg-white/5 hover:bg-white/10 text-white'
-                    : 'bg-black/5 hover:bg-black/10 text-[#111111]'
-                }`}
-              >
-                {isFullscreen ? (
-                  <>
-                    <Minimize2 className="w-3.5 h-3.5 text-[#FF2A00]" />
-                    <span>Exit Full Screen</span>
-                  </>
-                ) : (
-                  <>
-                    <Maximize2 className="w-3.5 h-3.5 text-[#FF2A00]" />
-                    <span>Full Screen Mode</span>
-                  </>
-                )}
-              </button>
-
-              <button
                 onClick={openHireModalWithCurrentTrack}
                 className="col-span-2 mt-1 px-4 py-3 rounded-xl bg-[#FF2A00] text-white text-xs font-mono-code font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
@@ -1544,12 +1602,12 @@ export default function App() {
       </header>
 
       {/* =====================================================================
-          VIEW 2: DEDICATED STANDALONE POETRY PAGE ('poetry')
+          STANDALONE POETRY PAGE ('KAVI & CODE' — 5 ORIGINAL POEMS)
          ===================================================================== */}
       {activePage === 'poetry' ? (
         <main className="w-full min-h-screen pt-20">
-          {/* Full-Bleed Crimson Kavi Masthead */}
-          <section className="hero-crimson-surface w-full py-14 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-white/15">
+          {/* Crimson Kavi Masthead */}
+          <section className="hero-crimson-surface w-full py-14 sm:py-24 px-4 sm:px-8 lg:px-12">
             <div className="max-w-[1600px] mx-auto">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                 <button
@@ -1585,9 +1643,7 @@ export default function App() {
 
           {/* Filter Pills & 5 Poems Manuscript Grid */}
           <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20">
-            <div
-              className={`flex flex-wrap items-center justify-between gap-4 pb-8 border-b ${borderDivider}`}
-            >
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
               <div className="flex flex-wrap items-center gap-2">
                 {['ALL', 'HIMACHAL', 'CODE', 'NOC', '3D', 'IDENTITY'].map(
                   (filter) => (
@@ -1612,7 +1668,7 @@ export default function App() {
               </span>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
               {filteredPoems.map((poem) => (
                 <article
                   key={poem.id}
@@ -1643,9 +1699,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div
-                    className={`mt-8 pt-4 border-t flex items-center justify-between ${borderDivider}`}
-                  >
+                  <div className="mt-8 pt-4 flex items-center justify-between">
                     <span className={`text-xs font-mono-code ${textSubtle}`}>
                       — Sumit Raghuvanshi
                     </span>
@@ -1682,32 +1736,32 @@ export default function App() {
         </main>
       ) : (
         /* =====================================================================
-           VIEW 1: MAIN ENGINEERING PORTFOLIO PAGE ('portfolio')
+           MAIN ENGINEERING PORTFOLIO VIEW
            ===================================================================== */
         <main className="w-full pt-20">
           {/* ===================================================================
-              1. HERO SECTION — FULL-VIEWPORT CRIMSON EDITORIAL MASTHEAD
+              HERO SECTION — CRIMSON EDITORIAL MASTHEAD
              =================================================================== */}
-          <section className="hero-crimson-surface relative w-full min-h-[calc(100svh-5rem)] flex flex-col justify-between py-10 sm:py-14 px-4 sm:px-8 lg:px-12 border-b border-white/15">
+          <section className="hero-crimson-surface relative w-full min-h-[calc(100svh-5rem)] flex flex-col justify-between py-10 sm:py-14 px-4 sm:px-8 lg:px-12">
             {/* Top Role Metadata Strip */}
-            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/95">
-              <span>MCA &apos;26 • GRAPHIC ERA HILL UNIVERSITY</span>
+            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/95">
+              <span>MCA &apos;26 &amp; BCA &apos;24 • GRAPHIC ERA HILL UNIVERSITY</span>
               <span className="hidden md:inline">•</span>
-              <span>CHAMBA, HIMACHAL PRADESH, INDIA</span>
+              <span>CHAMBA, HP • OPEN TO NOIDA/NCR, REMOTE &amp; 24×7 SHIFTS</span>
               <span className="hidden md:inline">•</span>
               <span>{activeDomain.roleTitle.toUpperCase()}</span>
             </div>
 
-            {/* Centerpiece Monumental Single-Line Whip Typography */}
+            {/* Centerpiece Monumental Typography */}
             <div className="max-w-[1600px] mx-auto w-full my-8 sm:my-12 text-center overflow-hidden">
-              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-black/25 text-[9px] sm:text-xs font-mono-code uppercase tracking-[0.18em] sm:tracking-[0.24em] text-white mb-5 sm:mb-6 max-w-full">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-black/25 text-[9px] sm:text-xs font-mono-code uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white mb-5 sm:mb-6 max-w-full">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{activeDomain.heroBadge}</span>
               </div>
 
               <h1
                 style={{
-                  fontSize: 'clamp(1.25rem, 6vw, 7rem)'
+                  fontSize: 'clamp(1.22rem, 5.9vw, 6.8rem)'
                 }}
                 className="w-full font-serif-display font-black uppercase tracking-[-0.02em] leading-[1.12] text-white drop-shadow-[0_14px_28px_rgba(0,0,0,0.22)]"
               >
@@ -1719,10 +1773,10 @@ export default function App() {
               </h1>
             </div>
 
-            {/* Bottom Hero Editorial Grid: Dynamic Role Summary & Action Pills */}
+            {/* Bottom Hero Editorial Grid */}
             <div className="max-w-[1600px] mx-auto w-full pt-6 sm:pt-8 border-t border-white/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
               <div className="lg:col-span-7">
-                <div className="text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.18em] text-black/85 font-bold mb-2">
+                <div className="text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.16em] text-black/85 font-bold mb-2">
                   ACTIVE TRACK // {activeDomain.headline}
                 </div>
                 <p className="text-sm sm:text-lg font-medium text-white leading-relaxed">
@@ -1739,10 +1793,10 @@ export default function App() {
                   <ArrowUpRight className="w-4 h-4 text-[#FF2A00]" />
                 </button>
                 <a
-                  href="#domains"
+                  href="#tracks"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/25 hover:bg-black/40 text-white text-xs font-bold uppercase tracking-wider transition"
                 >
-                  <span>Domain Matrix</span>
+                  <span>Career Tracks</span>
                 </a>
                 <a
                   href="https://github.com/sumit-raghuvanshi"
@@ -1759,7 +1813,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/25 hover:bg-black/40 text-white text-xs font-bold uppercase tracking-wider transition"
                 >
-                  <span>LeetCode</span>
+                  <span>LeetCode (260+)</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -1774,24 +1828,22 @@ export default function App() {
           </section>
 
           {/* ===================================================================
-              INTERACTIVE DOMAIN LENS / CAREER TRACK SWITCHER BAR & MATRIX
+              CAREER TRACK SWITCHER PILLS & TOP MATCHING BUILDS
              =================================================================== */}
           <section
-            id="domains"
-            className={`w-full border-b py-14 sm:py-20 px-4 sm:px-8 lg:px-12 transition-colors scroll-mt-24 ${altSectionSurface}`}
+            id="tracks"
+            className={`w-full py-14 sm:py-20 px-4 sm:px-8 lg:px-12 transition-colors scroll-mt-24 ${altSectionSurface}`}
           >
             <div className="max-w-[1600px] mx-auto">
-              {/* Top Domain Lens Switcher Header & Pills */}
-              <div
-                className={`flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b ${borderDivider}`}
-              >
+              {/* Career Track Switcher Header & 6 Pills */}
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8">
                 <div>
                   <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-2">
-                    00 // INTERACTIVE DOMAIN LENS
+                    00 // CAREER TRACK LENS
                   </span>
                   <h2 className="font-serif-display text-2xl sm:text-4xl font-black uppercase tracking-tight">
-                    SELECT CAREER TRACK &amp;{' '}
-                    <span className="text-[#FF2A00]">SPECIALIZED KNOWLEDGE</span>
+                    SELECT ROLE TRACK &amp;{' '}
+                    <span className="text-[#FF2A00]">MATCHING BUILDS</span>
                   </h2>
                 </div>
 
@@ -1819,17 +1871,17 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Specialized Domain Deep-Dive Panel */}
+              {/* Track Deep-Dive Card */}
               <div
-                className={`mt-8 border rounded-3xl p-5 sm:p-10 transition-colors ${cardSurface}`}
+                className={`border rounded-3xl p-5 sm:p-10 transition-colors ${cardSurface}`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left: Domain Role Profile, Verified Resume Credentials & Stack */}
+                  {/* Left: Domain Role Profile, Credentials & Stack */}
                   <div className="lg:col-span-5 space-y-6">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF2A00]/15 border border-[#FF2A00]/40 text-[#FF2A00] text-[11px] font-mono-code font-bold uppercase">
                         {renderDomainIcon(activeDomain.id)}
-                        <span>SPECIALIZED TRACK // {activeDomain.shortLabel}</span>
+                        <span>ACTIVE TRACK // {activeDomain.shortLabel}</span>
                       </div>
                       <h3 className="mt-3 font-serif-display text-2xl sm:text-3xl font-black">
                         {activeDomain.roleTitle}
@@ -1839,14 +1891,14 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Verified Credentials from Corresponding Resume */}
+                    {/* Verified Credentials */}
                     <div
                       className={`border rounded-2xl p-4 space-y-2.5 ${innerCardSurface}`}
                     >
                       <div
                         className={`text-[11px] font-mono-code uppercase tracking-wider ${textSubtle}`}
                       >
-                        VERIFIED CREDENTIALS &amp; TRACK RECORD
+                        VERIFIED CREDENTIALS &amp; OPERATIONAL READINESS
                       </div>
                       {activeDomain.credentials.map((cred, idx) => (
                         <div
@@ -1881,7 +1933,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Right: 3 Specialized Knowledge Pillars + Matched Projects Jump */}
+                  {/* Right: 3 Specialized Pillars + Top Matching Builds */}
                   <div className="lg:col-span-7 space-y-4">
                     <div
                       className={`text-[11px] font-mono-code uppercase tracking-wider ${textSubtle}`}
@@ -1917,29 +1969,27 @@ export default function App() {
                       ))}
                     </div>
 
-                    {/* Highlighted Projects for this Track */}
-                    <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono-code">
-                        <span className={textSubtle}>TOP MATCHING BUILDS:</span>
-                        {highlightedProjectIds.map((pid) => {
-                          const pObj = PROJECTS.find((p) => p.id === pid);
-                          if (!pObj) return null;
-                          return (
-                            <button
-                              key={pid}
-                              onClick={() => {
-                                setSelectedProjectId(pid);
-                                document
-                                  .getElementById('projects')
-                                  ?.scrollIntoView({ behavior: 'smooth' });
-                              }}
-                              className="px-3 py-1 rounded-full bg-[#FF2A00]/15 hover:bg-[#FF2A00] text-[#FF2A00] hover:text-white border border-[#FF2A00]/40 font-bold transition cursor-pointer"
-                            >
-                              {pObj.name} ↗
-                            </button>
-                          );
-                        })}
-                      </div>
+                    {/* Top Matching Builds Jump Pills */}
+                    <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono-code">
+                      <span className={textSubtle}>TOP MATCHING BUILDS:</span>
+                      {highlightedProjectIds.map((pid) => {
+                        const pObj = PROJECTS.find((p) => p.id === pid);
+                        if (!pObj) return null;
+                        return (
+                          <button
+                            key={pid}
+                            onClick={() => {
+                              setSelectedProjectId(pid);
+                              document
+                                .getElementById('projects')
+                                ?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="px-3 py-1.5 rounded-full bg-[#FF2A00]/15 hover:bg-[#FF2A00] text-[#FF2A00] hover:text-white border border-[#FF2A00]/40 font-bold transition cursor-pointer"
+                          >
+                            {pObj.name} ↗
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -1948,11 +1998,11 @@ export default function App() {
           </section>
 
           {/* ===================================================================
-              2. ABOUT, METRICS & 5 CUSTOM DOMAIN POLAROID CARDS
+              01 // ENGINEERING PROFILE ("ROOT-CAUSE CLARITY")
              =================================================================== */}
           <section
             id="about"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
+            className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 scroll-mt-24"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-start">
               <div className="lg:col-span-6">
@@ -1965,13 +2015,35 @@ export default function App() {
                   REAL-TIME PRECISION.
                 </h2>
                 <p className={`mt-6 text-sm sm:text-base leading-relaxed ${textMuted}`}>
-                  MCA graduate (2026) and BCA alumnus (2024) from Graphic Era Hill
-                  University, Dehradun. Experienced across 24/7 network support
-                  fundamentals (CCNA, TCP/IP, DNS/DHCP, SLA triage), Java/Spring
-                  Boot backend debugging at Verzeo, gameplay &amp; AI systems in
-                  Unreal Engine 5 at Unreal Engine Jaipur, and 4.5+ years of
-                  freelance 3D production.
+                  MCA (2026) &amp; BCA (2024) alumnus from Graphic Era Hill University,
+                  Dehradun, originally from Chamba, Himachal Pradesh—open to relocation
+                  to Noida/Delhi NCR, remote roles, and 24×7 rotational shifts. Skilled
+                  in CCNA networking fundamentals, TCP/IP, DNS/DHCP, ServiceNow, Active
+                  Directory, and ITIL incident management, backed by a Verzeo Java/Spring
+                  Boot backend internship, Unreal Engine 5 development, 4.5+ years as a
+                  freelance 3D artist, and 260+ LeetCode problems solved.
                 </p>
+
+                {/* Operational & ITSM Skill Badges */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {[
+                    'CCNA Certified',
+                    'TCP/IP & DNS/DHCP',
+                    'ServiceNow & ITIL',
+                    'Active Directory',
+                    'Java / Spring Boot (Verzeo)',
+                    'Unreal Engine 5',
+                    '4.5+ Yrs 3D Artist',
+                    'Noida / NCR / 24×7 Shifts'
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className={`px-3 py-1 rounded-full border text-xs font-mono-code ${chipBg}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               {/* 4 Key Metrics Grid */}
@@ -2010,25 +2082,25 @@ export default function App() {
 
                 <div className={`border rounded-2xl p-6 ${cardSurface}`}>
                   <div className={`text-xs font-mono-code ${textSubtle}`}>
-                    SYSTEM BUILDS
+                    EDUCATION
                   </div>
-                  <div className="mt-3 font-serif-display text-4xl sm:text-5xl font-black">
-                    05<span className="text-[#FF2A00]">+</span>
+                  <div className="mt-3 font-serif-display text-3xl sm:text-4xl font-black">
+                    MCA <span className="text-[#FF2A00]">&apos;26</span>
                   </div>
                   <p className={`mt-2 text-xs ${textMuted}`}>
-                    RAG, Threat Data Lakes, Socket.io &amp; Spring APIs
+                    &amp; BCA &apos;24 • Graphic Era Hill University, Dehradun
                   </p>
                 </div>
 
                 <div className={`border rounded-2xl p-6 ${cardSurface}`}>
                   <div className={`text-xs font-mono-code ${textSubtle}`}>
-                    NOC READINESS
+                    NOC &amp; ITSM READINESS
                   </div>
                   <div className="mt-3 font-serif-display text-4xl sm:text-5xl font-black">
                     24<span className="text-[#FF2A00]">/7</span>
                   </div>
                   <p className={`mt-2 text-xs ${textMuted}`}>
-                    P1/P2 Incident Triage, RCA &amp; SLA Operations
+                    ServiceNow, Active Directory, ITIL &amp; P1/P2 Triage
                   </p>
                 </div>
               </div>
@@ -2040,7 +2112,7 @@ export default function App() {
                 <span
                   className={`text-xs font-mono-code uppercase tracking-[0.22em] ${textSubtle}`}
                 >
-                  FIVE CORE TECHNICAL DOMAINS // CUSTOM SCHEMATICS
+                  FIVE CORE TECHNICAL DOMAINS // ARCHITECTURE SCHEMATICS
                 </span>
                 <span className="hidden sm:inline text-xs font-mono-code text-[#FF2A00]">
                   CLICK TO INSPECT ↓
@@ -2054,12 +2126,10 @@ export default function App() {
                     onClick={() => {
                       setOpenAccordion(idx);
                       document
-                        .getElementById('expertise')
+                        .getElementById('matrix')
                         ?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`text-left border hover:border-[#FF2A00] rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group ${cardSurface} ${
-                      idx % 2 === 0 ? 'lg:-rotate-1' : 'lg:rotate-1'
-                    } hover:rotate-0`}
+                    className={`text-left border hover:border-[#FF2A00] rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group ${cardSurface}`}
                   >
                     <div className="h-32 w-full rounded-xl overflow-hidden border border-white/10 bg-[#0A0A0A]">
                       <DomainSchematic domainId={pillar.id} />
@@ -2085,234 +2155,315 @@ export default function App() {
           </section>
 
           {/* ===================================================================
-              3. EXPERTISE ACCORDION (01-05) & LEETCODE SPOTLIGHT
+              02 // TECHNICAL MATRIX & LIVE DIAGNOSTIC SIMULATOR
              =================================================================== */}
           <section
-            id="expertise"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
+            id="matrix"
+            className={`w-full py-16 sm:py-24 px-4 sm:px-8 lg:px-12 transition-colors scroll-mt-24 ${altSectionSurface}`}
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
-              <div>
-                <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-3">
-                  02 // TECHNICAL CAPABILITIES
-                </span>
-                <h2 className="font-serif-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
-                  DISCIPLINED STACK &amp;{' '}
-                  <span className="text-[#FF2A00]">OPERATIONS</span>
-                </h2>
+            <div className="max-w-[1600px] mx-auto">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+                <div>
+                  <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-3">
+                    02 // TECHNICAL MATRIX &amp; LIVE DIAGNOSTIC SIMULATOR
+                  </span>
+                  <h2 className="font-serif-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
+                    OPERATIONAL MATRIX &amp;{' '}
+                    <span className="text-[#FF2A00]">DIAGNOSTIC PROBE</span>
+                  </h2>
+                </div>
+                <p className={`text-xs sm:text-sm max-w-md ${textMuted}`}>
+                  Inspect domain capabilities and run live diagnostic probes across
+                  NOC Network Triage, Praman-RAG Citations, and SentinelLake Pipelines.
+                </p>
               </div>
-              <p className={`text-xs sm:text-sm max-w-md ${textMuted}`}>
-                Certified in CCNA Networking Fundamentals, AWS Cloud Practitioner,
-                and Certified LLM Security Professional (CLLMSP).
-              </p>
-            </div>
 
-            {/* Expandable Accordion Rows */}
-            <div
-              className={`divide-y border-t border-b ${
-                isDark
-                  ? 'divide-white/10 border-white/10'
-                  : 'divide-black/10 border-black/10'
-              }`}
-            >
-              {DOMAIN_PILLARS.map((item, idx) => {
-                const isOpen = openAccordion === idx;
-                return (
-                  <div key={item.id} className="py-5 sm:py-6">
-                    <button
-                      onClick={() => setOpenAccordion(isOpen ? -1 : idx)}
-                      className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"
-                    >
-                      <div className="flex items-baseline gap-4 sm:gap-8">
-                        <span
-                          className={`font-mono-code text-lg sm:text-2xl font-bold transition ${
-                            isOpen
-                              ? 'text-[#FF2A00]'
-                              : isDark
-                              ? 'text-white/35'
-                              : 'text-black/35'
-                          }`}
-                        >
-                          {item.num}
-                        </span>
-                        <div>
-                          <h3 className="font-serif-display text-xl sm:text-3xl font-bold group-hover:text-[#FF2A00] transition">
-                            {item.title}
-                          </h3>
-                          <span className={`text-xs font-mono-code ${textSubtle}`}>
-                            {item.subtitle}
-                          </span>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Left 6 Cols: Expandable Technical Matrix Accordion */}
+                <div className="lg:col-span-6 space-y-3">
+                  {DOMAIN_PILLARS.map((item, idx) => {
+                    const isOpen = openAccordion === idx;
+                    return (
+                      <div
+                        key={item.id}
+                        className={`border rounded-2xl p-4 sm:p-5 transition ${
                           isOpen
-                            ? 'bg-[#FF2A00] border-[#FF2A00] text-white rotate-45'
-                            : isDark
-                            ? 'border-white/20 text-white/70 group-hover:border-white'
-                            : 'border-black/20 text-black/70 group-hover:border-black'
+                            ? isDark
+                              ? 'bg-[#141414] border-[#FF2A00]'
+                              : 'bg-white border-[#FF2A00] shadow-md'
+                            : cardSurface
                         }`}
                       >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <div className="mt-6 pl-0 sm:pl-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div className="lg:col-span-7">
-                          <p
-                            className={`text-sm sm:text-base leading-relaxed ${textMuted}`}
-                          >
-                            {item.summary}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-2">
-                            {item.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className={`px-3 py-1 rounded-full border text-xs font-mono-code ${chipBg}`}
-                              >
-                                {tag}
+                        <button
+                          onClick={() => setOpenAccordion(isOpen ? -1 : idx)}
+                          className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"
+                        >
+                          <div className="flex items-baseline gap-3 sm:gap-4">
+                            <span
+                              className={`font-mono-code text-base sm:text-lg font-bold transition ${
+                                isOpen
+                                  ? 'text-[#FF2A00]'
+                                  : isDark
+                                  ? 'text-white/40'
+                                  : 'text-black/40'
+                              }`}
+                            >
+                              {item.num}
+                            </span>
+                            <div>
+                              <h3 className="font-serif-display text-lg sm:text-xl font-bold group-hover:text-[#FF2A00] transition">
+                                {item.title}
+                              </h3>
+                              <span className={`text-[11px] font-mono-code ${textSubtle}`}>
+                                {item.subtitle}
                               </span>
-                            ))}
+                            </div>
                           </div>
-                        </div>
-                        <div className="lg:col-span-5 h-36 rounded-xl overflow-hidden border border-white/15 bg-[#0D0D0D]">
-                          <DomainSchematic domainId={item.id} />
-                        </div>
+
+                          <span
+                            className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                              isOpen
+                                ? 'bg-[#FF2A00] border-[#FF2A00] text-white rotate-45'
+                                : isDark
+                                ? 'border-white/20 text-white/70'
+                                : 'border-black/20 text-black/70'
+                            }`}
+                          >
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="mt-4 pt-3">
+                            <p className={`text-xs sm:text-sm leading-relaxed ${textMuted}`}>
+                              {item.summary}
+                            </p>
+                            <div className="mt-3.5 flex flex-wrap gap-1.5">
+                              {item.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className={`px-2.5 py-1 rounded-full border text-[11px] font-mono-code ${chipBg}`}
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Competitive Programming & LeetCode Spotlight Card */}
-            <div
-              id="leetcode"
-              className={`mt-14 sm:mt-16 border rounded-3xl p-5 sm:p-10 transition-colors scroll-mt-24 ${
-                isDark
-                  ? 'bg-gradient-to-br from-[#131313] to-[#0B0B0B] border-white/15'
-                  : 'bg-white border-black/10 shadow-[0_12px_36px_rgba(17,17,17,0.06)]'
-              }`}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF2A00]/15 border border-[#FF2A00]/40 text-[#FF2A00] text-xs font-mono-code font-bold mb-4">
-                    <Award className="w-3.5 h-3.5" />
-                    <span>COMPETITIVE PROGRAMMING &amp; SQL</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl sm:text-4xl font-black">
-                    LeetCode{' '}
-                    <span className="text-[#FF2A00]">@Sumit_Raghuvanshi</span>
-                  </h3>
-                  <p className={`mt-3 text-sm leading-relaxed ${textMuted}`}>
-                    Consistent algorithmic problem solving across Data Structures,
-                    Dynamic Programming, Graphs, and relational SQL query tuning—backed
-                    by the{' '}
-                    <strong className={isDark ? 'text-white' : 'text-[#111111]'}>
-                      LeetCode 75
-                    </strong>
-                    ,{' '}
-                    <strong className={isDark ? 'text-white' : 'text-[#111111]'}>
-                      Top SQL 50
-                    </strong>
-                    , and{' '}
-                    <strong className={isDark ? 'text-white' : 'text-[#111111]'}>
-                      DSA Supreme Batch
-                    </strong>{' '}
-                    credentials.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <a
-                      href="https://leetcode.com/u/Sumit_Raghuvanshi/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF2A00] hover:bg-[#e02400] text-white text-xs font-bold uppercase tracking-wider transition"
-                    >
-                      <span>View LeetCode Profile</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <span
-                      className={`px-3.5 py-2 rounded-full border text-xs font-mono-code ${
-                        isDark
-                          ? 'bg-white/5 border-white/10 text-emerald-400'
-                          : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 font-semibold'
-                      }`}
-                    >
-                      ● 260+ Problems Solved
-                    </span>
-                  </div>
+                    );
+                  })}
                 </div>
 
+                {/* Right 6 Cols: Interactive Network / RAG / Pipeline Diagnostic Simulator */}
                 <div
-                  className={`lg:col-span-6 space-y-4 border rounded-2xl p-5 sm:p-6 ${innerCardSurface}`}
+                  className={`lg:col-span-6 border rounded-3xl p-5 sm:p-7 transition-colors ${cardSurface}`}
                 >
-                  <div
-                    className={`flex items-center justify-between text-xs font-mono-code pb-2 border-b ${borderDivider} ${textSubtle}`}
-                  >
-                    <span>TOPIC MASTERY BREAKDOWN</span>
-                    <span className="text-[#FF2A00]">C++ / JAVA / SQL</span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+                    <div className="flex items-center gap-2">
+                      <Terminal className="w-4 h-4 text-[#FF2A00]" />
+                      <span className="text-xs font-mono-code font-bold uppercase tracking-wider">
+                        LIVE DIAGNOSTIC SIMULATOR
+                      </span>
+                    </div>
+
+                    {/* Simulator Mode Switcher */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        { id: 'noc', label: 'NOC / BGP' },
+                        { id: 'rag', label: 'Praman-RAG' },
+                        { id: 'pipeline', label: 'SentinelLake' }
+                      ].map((mode) => (
+                        <button
+                          key={mode.id}
+                          onClick={() => setSimMode(mode.id)}
+                          className={`px-3 py-1 rounded-full text-[11px] font-mono-code font-bold transition cursor-pointer ${
+                            simMode === mode.id
+                              ? 'bg-[#FF2A00] text-white'
+                              : isDark
+                              ? 'bg-white/8 text-white/70 hover:text-white'
+                              : 'bg-black/6 text-[#111111]/75 hover:text-[#111111]'
+                          }`}
+                        >
+                          {mode.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
-                  {[
-                    {
-                      label: 'Arrays, Strings & Hashing (LeetCode 75)',
-                      pct: '92%'
-                    },
-                    {
-                      label: 'SQL Joins, Window Functions & Subqueries (SQL 50)',
-                      pct: '95%'
-                    },
-                    {
-                      label: 'Trees, Graphs, Recursion & Backtracking',
-                      pct: '84%'
-                    },
-                    {
-                      label: 'Dynamic Programming & Greedy Algorithms',
-                      pct: '80%'
-                    }
-                  ].map((bar) => (
-                    <div key={bar.label}>
-                      <div className="flex justify-between gap-2 text-xs mb-1.5">
-                        <span className="font-medium">{bar.label}</span>
-                        <span className="font-mono-code text-[#FF2A00] font-bold shrink-0">
-                          {bar.pct}
+                  {/* Terminal Screen */}
+                  <div className="rounded-2xl bg-[#080808] text-white border border-white/15 overflow-hidden shadow-inner">
+                    <div className="px-4 py-3 bg-[#121212] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF2A00]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                        <span className="ml-1.5 text-[11px] font-mono-code text-white/65">
+                          {simMode}-diagnostic.probe
                         </span>
                       </div>
-                      <div
-                        className={`h-2 w-full rounded-full overflow-hidden ${
-                          isDark ? 'bg-white/10' : 'bg-black/10'
-                        }`}
-                      >
-                        <div
-                          style={{ width: bar.pct }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#FF2A00] to-[#FF6B4A]"
-                        />
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => setSimFaultInjected((prev) => !prev)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono-code transition cursor-pointer ${
+                            simFaultInjected
+                              ? 'bg-emerald-500/20 text-emerald-300'
+                              : 'bg-amber-500/20 text-amber-300'
+                          }`}
+                        >
+                          <AlertTriangle className="w-3 h-3" />
+                          <span>
+                            {simFaultInjected ? 'RCA Resolved' : 'Simulate Alert'}
+                          </span>
+                        </button>
+
+                        <button
+                          onClick={() => setSimTick((prev) => prev + 1)}
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#FF2A00] hover:bg-[#e02400] text-white text-[11px] font-mono-code font-bold transition cursor-pointer"
+                        >
+                          <Play className="w-3 h-3" />
+                          <span>Run Probe #{simTick + 1}</span>
+                        </button>
                       </div>
                     </div>
-                  ))}
+
+                    <div className="p-4 sm:p-5 font-mono-code text-xs space-y-3 overflow-x-auto">
+                      {simMode === 'noc' && (
+                        <>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 ${
+                                simFaultInjected
+                                  ? 'text-amber-300'
+                                  : 'text-emerald-400'
+                              }`}
+                            >
+                              <Activity className="w-4 h-4 shrink-0" />
+                              {simFaultInjected
+                                ? 'P2 ALERT: BGP FLAP DETECTED -> FAILOVER ACTIVE'
+                                : 'CORE-EDGE LINK [HEALTHY • SLA 99.98%]'}
+                            </span>
+                            <span className="text-white/60">
+                              RTT: {11 + (simTick % 4)}ms
+                            </span>
+                          </div>
+                          <div className="p-3 rounded-xl bg-white/5 text-white/85 space-y-1">
+                            <div>
+                              $ traceroute 10.240.12.1 --probe #{simTick + 1}
+                            </div>
+                            <div className="text-white/65">
+                              [DNS/DHCP] Resolver 10.240.0.2 responded in 3.2ms (NOERROR)
+                            </div>
+                            <div className="text-[#FF2A00]">
+                              [SERVICENOW] Ticket INC00{4190 + simTick} • ITIL RCA Logged
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2 text-center">
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">PACKET LOSS</div>
+                              <div className="text-emerald-400 font-bold mt-0.5">
+                                {simFaultInjected ? '0.04%' : '0.00%'}
+                              </div>
+                            </div>
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">AD AUTH</div>
+                              <div className="text-white font-bold mt-0.5">LDAP OK</div>
+                            </div>
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">SHIFT WATCH</div>
+                              <div className="text-[#FF2A00] font-bold mt-0.5">24×7</div>
+                            </div>
+                          </div>
+                        </>
+                      )}
+
+                      {simMode === 'rag' && (
+                        <>
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-emerald-400">
+                            <span className="inline-flex items-center gap-1.5">
+                              <ShieldCheck className="w-4 h-4 shrink-0" />
+                              PRAMAN-RAG CITATION VERIFIER [CLLMSP GUARD]
+                            </span>
+                            <span>
+                              Score: {(97.6 + (simTick % 3) * 0.5).toFixed(1)}%
+                            </span>
+                          </div>
+                          <div className="p-3 rounded-xl bg-white/5 text-white/85">
+                            Query #{simTick + 1}: &quot;Verify BGP route-flap escalation SOP&quot;
+                          </div>
+                          <div className="grid grid-cols-3 gap-2 text-center">
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">BM25 LEXICAL</div>
+                              <div className="text-white font-bold mt-0.5">0.91</div>
+                            </div>
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">DENSE VECTOR</div>
+                              <div className="text-[#FF2A00] font-bold mt-0.5">0.95</div>
+                            </div>
+                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
+                              <div className="text-[10px] text-white/50">CITATIONS</div>
+                              <div className="text-emerald-400 font-bold mt-0.5">
+                                [DOC-1, DOC-4]
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      )}
+
+                      {simMode === 'pipeline' && (
+                        <>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                              className={
+                                simFaultInjected
+                                  ? 'text-amber-300'
+                                  : 'text-emerald-400'
+                              }
+                            >
+                              <Server className="w-4 h-4 inline mr-1.5" />
+                              Airflow DAG: sentinellake_etl [
+                              {simFaultInjected ? 'SELF-HEALING RETRY' : 'HEALTHY'}]
+                            </span>
+                            <span className="text-white/60">
+                              {1520 + simTick * 85} IOCs/sec
+                            </span>
+                          </div>
+                          <div className="p-3 rounded-xl bg-white/5 text-white/80 space-y-1">
+                            <div>
+                              [KAFKA] Topic `threat-feeds` offset #{4910 + simTick * 14}
+                            </div>
+                            <div>
+                              [PYSPARK] Schema check &amp; deduplication passed (99.97%)
+                            </div>
+                            <div className="text-[#FF2A00]">
+                              [AWS S3 + POSTGRES] Parquet Lakehouse synced
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
           {/* ===================================================================
-              4. SELECTED PROJECTS & LIVE INTERACTIVE TELEMETRY SIMULATOR
+              03 // FEATURED SYSTEMS & BUILDS
              =================================================================== */}
           <section
             id="projects"
-            className={`max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-28 border-b scroll-mt-24 ${borderDivider}`}
+            className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 scroll-mt-24"
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div>
                 <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-3">
-                  03 // SELECTED ENGINEERING WORK • FILTERED BY{' '}
-                  {activeDomain.shortLabel}
+                  03 // FEATURED SYSTEMS &amp; BUILDS • {activeDomain.shortLabel}
                 </span>
                 <h2 className="font-serif-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
-                  SYSTEMS &amp; <span className="text-[#FF2A00]">LIVE SIMULATOR</span>
+                  PRODUCTION BUILDS &amp;{' '}
+                  <span className="text-[#FF2A00]">REPOSITORIES</span>
                 </h2>
               </div>
               <a
@@ -2364,7 +2515,7 @@ export default function App() {
                         <div className="flex items-center gap-1.5">
                           {isTrackMatch && (
                             <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#FF2A00]/15 text-[#FF2A00]">
-                              {activeDomain.shortLabel} FIT
+                              MATCH
                             </span>
                           )}
                           <span
@@ -2394,7 +2545,7 @@ export default function App() {
                 })}
               </div>
 
-              {/* Right Column: Interactive Inspector & Live Telemetry Console */}
+              {/* Right Column: Selected Build Details & GitHub Link */}
               <div
                 className={`lg:col-span-7 border rounded-3xl p-5 sm:p-8 transition-colors ${cardSurface}`}
               >
@@ -2416,197 +2567,77 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF2A00] hover:bg-[#e02400] text-white text-xs font-bold uppercase tracking-wider transition"
                   >
-                    <span>Source Repo</span>
+                    <span>Open on GitHub</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
 
-                <p className={`mt-5 text-sm leading-relaxed ${textMuted}`}>
+                <p className={`mt-5 text-sm sm:text-base leading-relaxed ${textMuted}`}>
                   {activeProject.description}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {activeProject.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`px-3 py-1 rounded-full border text-xs font-mono-code ${chipBg}`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="mt-6">
+                  <div
+                    className={`text-[10px] font-mono-code uppercase tracking-wider mb-2.5 ${textSubtle}`}
+                  >
+                    ARCHITECTURE &amp; TECHNOLOGIES
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {activeProject.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className={`px-3 py-1.5 rounded-full border text-xs font-mono-code ${chipBg}`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Interactive Live Simulator Console */}
-                <div className="mt-7 rounded-2xl bg-[#080808] text-white border border-white/15 overflow-hidden shadow-inner">
-                  <div className="px-3.5 sm:px-4 py-3 bg-[#121212] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF2A00]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                      <span className="ml-1.5 text-[10px] sm:text-[11px] font-mono-code text-white/60 truncate max-w-[160px] sm:max-w-none">
-                        {activeProject.id}-telemetry.live
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      {activeProject.id === 'sentinellake' && (
-                        <button
-                          onClick={() => setSimFaultInjected((prev) => !prev)}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono-code transition cursor-pointer ${
-                            simFaultInjected
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-amber-500/20 text-amber-300'
-                          }`}
-                        >
-                          <AlertTriangle className="w-3 h-3" />
-                          <span>
-                            {simFaultInjected ? 'Auto-Recovered' : 'Inject Fault'}
-                          </span>
-                        </button>
-                      )}
-                      <button
-                        onClick={() => setSimTick((prev) => prev + 1)}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#FF2A00] hover:bg-[#e02400] text-white text-[11px] font-mono-code font-bold transition cursor-pointer"
-                      >
-                        <Play className="w-3 h-3" />
-                        <span>Run Probe #{simTick + 1}</span>
-                      </button>
-                    </div>
+                {/* Quick Direct Links to All 5 Featured Builds */}
+                <div className="mt-8 pt-6 border-t border-dashed border-white/10">
+                  <div
+                    className={`text-[10px] font-mono-code uppercase tracking-wider mb-3 ${textSubtle}`}
+                  >
+                    ALL FEATURED REPOSITORIES &amp; PROFILES
                   </div>
-
-                  <div className="p-4 sm:p-5 font-mono-code text-xs space-y-3 overflow-x-auto">
-                    {activeProject.id === 'praman-rag' && (
-                      <>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-emerald-400">
-                          <span className="inline-flex items-center gap-1.5">
-                            <ShieldCheck className="w-4 h-4 shrink-0" />
-                            GROUNDED CITATION VERIFIER [ACTIVE]
-                          </span>
-                          <span>
-                            Confidence: {(97.4 + (simTick % 3) * 0.6).toFixed(1)}%
-                          </span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white/5 text-white/85">
-                          Query #{simTick + 1}: &quot;Verify BGP route-flap triage escalation SLA&quot;
-                        </div>
-                        <div className="grid grid-cols-3 gap-2 text-center">
-                          <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">BM25 SCORE</div>
-                            <div className="text-white font-bold mt-0.5">0.89</div>
-                          </div>
-                          <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">DENSE COSINE</div>
-                            <div className="text-[#FF2A00] font-bold mt-0.5">0.94</div>
-                          </div>
-                          <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">CITATIONS</div>
-                            <div className="text-emerald-400 font-bold mt-0.5">
-                              [SRC-1, SRC-4]
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    {activeProject.id === 'sentinellake' && (
-                      <>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span
-                            className={
-                              simFaultInjected
-                                ? 'text-amber-300'
-                                : 'text-emerald-400'
-                            }
-                          >
-                            ● Airflow DAG: threat_intel_lakehouse [
-                            {simFaultInjected ? 'RETRYING PARTITION' : 'HEALTHY'}]
-                          </span>
-                          <span className="text-white/60">
-                            {1480 + simTick * 90} IOCs/sec
-                          </span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white/5 text-white/80 space-y-1">
-                          <div>
-                            [KAFKA] Topic `raw-threat-feeds` offset #
-                            {4820 + simTick * 12} committed
-                          </div>
-                          <div>
-                            [PYSPARK] Schema validation &amp; deduplication passed
-                            (99.96%)
-                          </div>
-                          <div className="text-[#FF2A00]">
-                            [S3 + POSTGRES] Parquet Lakehouse &amp; Alert Index synced
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    {activeProject.id === 'sangeet' && (
-                      <>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-emerald-400">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Radio className="w-4 h-4 text-[#FF2A00] shrink-0" />
-                            ROOM: #chamba-night-session
-                          </span>
-                          <span>Socket RTT: {12 + (simTick % 5)}ms</span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white/5 flex flex-wrap items-center justify-between gap-2">
-                          <div>
-                            <div className="text-white font-bold">
-                              Sync Pulse #{simTick + 1} Broadcasted
-                            </div>
-                            <div className="text-white/60 text-[11px]">
-                              {16 + simTick} listeners locked • Drift &lt; 4ms
-                            </div>
-                          </div>
-                          <span className="px-2.5 py-1 rounded bg-[#FF2A00]/20 text-[#FF2A00] font-bold">
-                            ACTIVE DEV
-                          </span>
-                        </div>
-                      </>
-                    )}
-
-                    {activeProject.id === 'ue5-combat' && (
-                      <>
-                        <div className="grid grid-cols-3 gap-2 text-center">
-                          <div className="p-3 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">FRAME RATE</div>
-                            <div className="text-emerald-400 font-bold mt-0.5">
-                              60.0 FPS
-                            </div>
-                          </div>
-                          <div className="p-3 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">AI STATE</div>
-                            <div className="text-[#FF2A00] font-bold mt-0.5">
-                              {['PATROL', 'ENGAGE', 'FLANK', 'RECOVER'][simTick % 4]}
-                            </div>
-                          </div>
-                          <div className="p-3 rounded-lg bg-[#111] border border-white/10">
-                            <div className="text-[10px] text-white/50">DRAW CALLS</div>
-                            <div className="text-white font-bold mt-0.5">812 LOD</div>
-                          </div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white/5 text-white/80">
-                          ACombatCharacter::ExecuteComboStep({(simTick % 3) + 1})
-                          -&gt; Montage Triggered
-                        </div>
-                      </>
-                    )}
-
-                    {activeProject.id === 'verzeo-api' && (
-                      <>
-                        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-white/5">
-                          <span>
-                            <strong className="text-emerald-400">GET</strong>{' '}
-                            /api/v1/modules?page={(simTick % 4) + 1}
-                          </span>
-                          <span className="text-emerald-400">200 OK (18ms)</span>
-                        </div>
-                        <div className="p-3 rounded-xl bg-white/5 text-white/80">
-                          MySQL HikariCP Pool: Active=2, Idle=8 • Query Index Verified
-                        </div>
-                      </>
-                    )}
+                  <div className="flex flex-wrap gap-2 text-xs font-mono-code">
+                    <a
+                      href="https://github.com/sumit-raghuvanshi/praman-rag"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
+                    >
+                      <span>Praman-RAG</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
+                    </a>
+                    <a
+                      href="https://github.com/sumit-raghuvanshi/SentinelLake"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
+                    >
+                      <span>SentinelLake</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
+                    </a>
+                    <a
+                      href="https://github.com/sumit-raghuvanshi/sangeet-OnWorking"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
+                    >
+                      <span>Sangeet</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
+                    >
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -2616,12 +2647,12 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          5. KINETIC MARQUEE, CTA & UNCLIPPED FULL-NAME FOOTER
+          KINETIC MARQUEE, CTA & FOOTER
          ===================================================================== */}
       <footer className={`w-full pt-8 sm:pt-10 transition-colors ${pageSurface}`}>
         {/* Dual-Row Kinetic Ticker */}
         <div
-          className={`marquee-container w-full py-5 border-b space-y-2.5 overflow-hidden select-none ${borderDivider}`}
+          className={`marquee-container w-full py-5 space-y-2.5 overflow-hidden select-none ${altSectionSurface}`}
         >
           <div
             className={`animate-marquee-left items-center gap-6 text-xs sm:text-sm font-mono-code uppercase tracking-[0.2em] ${
@@ -2632,7 +2663,7 @@ export default function App() {
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SENTINELLAKE THREAT PIPELINE</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>UNREAL ENGINE 5 C++</span>
+            <span>UNREAL ENGINE 5 &amp; 3D (4.5+ YRS)</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SANGEET LIVE SYNC</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
@@ -2643,7 +2674,7 @@ export default function App() {
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SENTINELLAKE THREAT PIPELINE</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>UNREAL ENGINE 5 C++</span>
+            <span>UNREAL ENGINE 5 &amp; 3D (4.5+ YRS)</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SANGEET LIVE SYNC</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
@@ -2656,22 +2687,22 @@ export default function App() {
               isDark ? 'text-white/45' : 'text-[#111111]/50'
             }`}
           >
-            <span>CHAMBA, HIMACHAL PRADESH</span>
+            <span>CHAMBA, HIMACHAL PRADESH • OPEN TO NOIDA/NCR &amp; 24×7 SHIFTS</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>TCP/IP • DNS • BGP • P1/P2 TRIAGE</span>
+            <span>TCP/IP • DNS/DHCP • SERVICENOW • ACTIVE DIRECTORY • ITIL</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>JAVA • SPRING BOOT • FASTAPI • POSTGRESQL</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>KAVI // 5 ORIGINAL HINDI POEMS</span>
+            <span>KAVI &amp; CODE // 5 ORIGINAL POEMS</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             {/* Duplicate seamless track */}
-            <span>CHAMBA, HIMACHAL PRADESH</span>
+            <span>CHAMBA, HIMACHAL PRADESH • OPEN TO NOIDA/NCR &amp; 24×7 SHIFTS</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>TCP/IP • DNS • BGP • P1/P2 TRIAGE</span>
+            <span>TCP/IP • DNS/DHCP • SERVICENOW • ACTIVE DIRECTORY • ITIL</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>JAVA • SPRING BOOT • FASTAPI • POSTGRESQL</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
-            <span>KAVI // 5 ORIGINAL HINDI POEMS</span>
+            <span>KAVI &amp; CODE // 5 ORIGINAL POEMS</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
           </div>
         </div>
@@ -2738,7 +2769,7 @@ export default function App() {
               }`}
             >
               <Feather className="w-3.5 h-3.5 text-[#FF2A00]" />
-              <span>POETRY PAGE (5 POEMS)</span>
+              <span>KAVI &amp; CODE (5 POEMS)</span>
             </button>
           </div>
         </div>
@@ -2746,7 +2777,7 @@ export default function App() {
         {/* Unclipped Full-Width "SUMIT RAGHUVANSHI" Wordmark */}
         <div className="w-full py-6 sm:py-10 px-3 sm:px-8 text-center select-none overflow-hidden">
           <div
-            style={{ fontSize: 'clamp(1.25rem, 6vw, 7rem)' }}
+            style={{ fontSize: 'clamp(1.22rem, 5.9vw, 6.8rem)' }}
             className="font-serif-display font-black uppercase tracking-[-0.02em] leading-[1.15]"
           >
             <WhipText
@@ -2812,32 +2843,32 @@ export default function App() {
                   Home
                 </button>
                 <a
+                  href="#tracks"
+                  onClick={() => setActivePage('portfolio')}
+                  className="hover:underline"
+                >
+                  Tracks
+                </a>
+                <a
                   href="#about"
                   onClick={() => setActivePage('portfolio')}
                   className="hover:underline"
                 >
-                  About
+                  Profile
                 </a>
                 <a
-                  href="#domains"
+                  href="#matrix"
                   onClick={() => setActivePage('portfolio')}
                   className="hover:underline"
                 >
-                  Domains
-                </a>
-                <a
-                  href="#expertise"
-                  onClick={() => setActivePage('portfolio')}
-                  className="hover:underline"
-                >
-                  Expertise
+                  Matrix &amp; Sim
                 </a>
                 <a
                   href="#projects"
                   onClick={() => setActivePage('portfolio')}
                   className="hover:underline"
                 >
-                  Projects
+                  Builds
                 </a>
                 <button
                   onClick={() => navigateToPage('poetry')}
@@ -2850,8 +2881,8 @@ export default function App() {
 
             <div className="mt-6 pt-5 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/95 gap-2 text-center sm:text-left">
               <span>
-                Chamba, Himachal Pradesh, India • +91 9690054352 •
-                36sraghuvasnhi@gmail.com
+                Chamba, Himachal Pradesh • 36sraghuvasnhi@gmail.com •
+                https://sumit-raghuvanshi.github.io/
               </span>
               <span>© 2026 SUMIT RAGHUVANSHI. All Rights Reserved.</span>
             </div>
