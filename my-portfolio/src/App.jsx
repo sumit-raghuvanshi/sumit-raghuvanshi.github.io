@@ -12,9 +12,7 @@ import {
   ExternalLink,
   Play,
   AlertTriangle,
-  Radio,
   Layers,
-  Award,
   Network,
   Database,
   Cpu,
@@ -32,7 +30,8 @@ import {
   Minimize2,
   Terminal,
   Activity,
-  Server
+  Type,
+  Clock
 } from 'lucide-react';
 
 /**
@@ -453,7 +452,14 @@ const CAREER_DOMAINS = [
       'Hybrid RAG (CLLMSP)',
       'Unreal Engine 5'
     ],
-    priorityProjects: ['praman-rag', 'sentinellake', 'sangeet', 'ue5-combat', 'verzeo-api']
+    priorityProjects: [
+      'noc-pulse-sentinel',
+      'praman-rag',
+      'sentinellake',
+      'sangeet',
+      'ue5-combat',
+      'verzeo-api'
+    ]
   },
   {
     id: 'NOC',
@@ -466,7 +472,7 @@ const CAREER_DOMAINS = [
     credentials: [
       'The Complete Networking Fundamentals Course (CCNA) — Verified',
       '24×7 Rotational Shift Readiness: P1/P2 Escalation, Bridge Calls & SLA Triage',
-      'ServiceNow, Active Directory, ITIL Incident Management & Log RCA'
+      'Built NOC Pulse Sentinel — Python/SQLite DNS, Reachability & ITIL Triage Engine'
     ],
     pillars: [
       {
@@ -495,7 +501,14 @@ const CAREER_DOMAINS = [
       'P1/P2 Triage',
       'Linux / Windows'
     ],
-    priorityProjects: ['sentinellake', 'praman-rag', 'verzeo-api', 'sangeet', 'ue5-combat']
+    priorityProjects: [
+      'noc-pulse-sentinel',
+      'sentinellake',
+      'praman-rag',
+      'verzeo-api',
+      'sangeet',
+      'ue5-combat'
+    ]
   },
   {
     id: 'DATA',
@@ -537,12 +550,19 @@ const CAREER_DOMAINS = [
       'ETL/ELT',
       'Docker'
     ],
-    priorityProjects: ['sentinellake', 'praman-rag', 'verzeo-api', 'sangeet', 'ue5-combat']
+    priorityProjects: [
+      'sentinellake',
+      'noc-pulse-sentinel',
+      'praman-rag',
+      'verzeo-api',
+      'sangeet',
+      'ue5-combat'
+    ]
   },
   {
     id: 'SDE',
-    shortLabel: 'FULL-STACK & BACKEND',
-    roleTitle: 'Full-Stack & Backend Engineer',
+    shortLabel: 'SOFTWARE & FULL-STACK',
+    roleTitle: 'Software & Full-Stack Engineer',
     headline: 'FULL-STACK & BACKEND ENGINEER | JAVA, SPRING BOOT, NEXT.JS & SQL',
     heroBadge: 'JAVA & SPRING BOOT • NEXT.JS • SOCKET.IO • 260+ LEETCODE',
     summary:
@@ -579,7 +599,14 @@ const CAREER_DOMAINS = [
       'PostgreSQL / MySQL',
       'Prisma ORM'
     ],
-    priorityProjects: ['sangeet', 'verzeo-api', 'praman-rag', 'sentinellake', 'ue5-combat']
+    priorityProjects: [
+      'sangeet',
+      'verzeo-api',
+      'noc-pulse-sentinel',
+      'praman-rag',
+      'sentinellake',
+      'ue5-combat'
+    ]
   },
   {
     id: 'AIML',
@@ -621,7 +648,14 @@ const CAREER_DOMAINS = [
       'PostgreSQL',
       'Docker'
     ],
-    priorityProjects: ['praman-rag', 'sentinellake', 'sangeet', 'verzeo-api', 'ue5-combat']
+    priorityProjects: [
+      'praman-rag',
+      'sentinellake',
+      'noc-pulse-sentinel',
+      'sangeet',
+      'verzeo-api',
+      'ue5-combat'
+    ]
   },
   {
     id: '3D',
@@ -663,7 +697,14 @@ const CAREER_DOMAINS = [
       'Frame Profiling',
       'OpenGL'
     ],
-    priorityProjects: ['ue5-combat', 'sangeet', 'praman-rag', 'sentinellake', 'verzeo-api']
+    priorityProjects: [
+      'ue5-combat',
+      'sangeet',
+      'noc-pulse-sentinel',
+      'praman-rag',
+      'sentinellake',
+      'verzeo-api'
+    ]
   }
 ];
 
@@ -720,8 +761,26 @@ const DOMAIN_PILLARS = [
 
 const PROJECTS = [
   {
-    id: 'praman-rag',
+    id: 'noc-pulse-sentinel',
     num: '01',
+    name: 'NOC Pulse Sentinel',
+    category: '24×7 NETWORK TELEMETRY & ITIL INCIDENT TRIAGE',
+    status: 'LIVE REPO',
+    repoUrl: 'https://github.com/sumit-raghuvanshi/noc-pulse-sentinel',
+    description:
+      'Real-time NOC health & incident triage engine built with Python and SQLite featuring continuous DNS resolution checks, ICMP/TCP reachability probes, IST-standardized incident logging, ITIL P1/P2 severity classification, and SentinelLake threat-intel correlation.',
+    stack: [
+      'Python',
+      'SQLite',
+      'DNS & Reachability Probes',
+      'ITIL P1/P2 Triage',
+      'SentinelLake Intel',
+      'IST Telemetry'
+    ]
+  },
+  {
+    id: 'praman-rag',
+    num: '02',
     name: 'Praman-RAG',
     category: 'HYBRID AI RETRIEVAL & GROUNDED CITATIONS',
     status: 'PRODUCTION READY',
@@ -732,7 +791,7 @@ const PROJECTS = [
   },
   {
     id: 'sentinellake',
-    num: '02',
+    num: '03',
     name: 'SentinelLake',
     category: 'CYBER THREAT INTELLIGENCE DATA PLATFORM',
     status: 'ACTIVE REPO',
@@ -743,7 +802,7 @@ const PROJECTS = [
   },
   {
     id: 'sangeet',
-    num: '03',
+    num: '04',
     name: 'Sangeet',
     category: 'REAL-TIME SOCIAL MUSIC PLATFORM',
     status: 'ACTIVE DEV',
@@ -754,7 +813,7 @@ const PROJECTS = [
   },
   {
     id: 'ue5-combat',
-    num: '04',
+    num: '05',
     name: 'Unreal Engine 5 & 3D Production',
     category: 'REAL-TIME C++, BLUEPRINTS & 4.5+ YRS 3D',
     status: 'SHIPPED DEMO',
@@ -765,7 +824,7 @@ const PROJECTS = [
   },
   {
     id: 'verzeo-api',
-    num: '05',
+    num: '06',
     name: 'Verzeo Backend & Defect Triage',
     category: 'JAVA SPRING BOOT API & ROOT-CAUSE RCA',
     status: 'COMPLETED',
@@ -775,6 +834,112 @@ const PROJECTS = [
     stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Defect Triage & RCA', 'Git']
   }
 ];
+
+/**
+ * Interactive L1 Diagnostic & NOC Triage Runbook Scenarios (IST Timestamps)
+ */
+const NOC_TRIAGE_SCENARIOS = {
+  dns: {
+    id: 'dns',
+    label: 'DNS Resolution Failure',
+    severity: 'P2 • HIGH',
+    ticketId: 'INC004821',
+    summary: 'NXDOMAIN / Timeout on internal edge resolver 10.240.0.2',
+    steps: [
+      {
+        offsetSec: 0,
+        cmd: 'ping -c 4 10.240.0.2',
+        detail: '4 packets transmitted, 4 received, 0% packet loss (RTT avg 2.4ms) — Layer 3 IP reachable.'
+      },
+      {
+        offsetSec: 4,
+        cmd: 'nslookup api.prod.internal 10.240.0.2',
+        detail: 'ALERT: ** server can\'t find api.prod.internal: SERVFAIL — Forwarder cache stale.'
+      },
+      {
+        offsetSec: 9,
+        cmd: 'nslookup api.prod.internal 10.240.0.3 (Secondary DNS)',
+        detail: 'PASS: Resolved 10.240.18.44 in 3.1ms — Switching primary forwarder & flushing cache.'
+      },
+      {
+        offsetSec: 15,
+        cmd: 'servicenow --update INC004821 --status RESOLVED --sla MET',
+        detail: 'ITIL RCA logged in NOC Pulse Sentinel SQLite store; DNS failover verified.'
+      }
+    ]
+  },
+  packetloss: {
+    id: 'packetloss',
+    label: 'Gateway Packet Loss',
+    severity: 'P1 • CRITICAL',
+    ticketId: 'INC004829',
+    summary: '18.4% packet loss & jitter spike on Noida-NCR WAN Core Gateway',
+    steps: [
+      {
+        offsetSec: 0,
+        cmd: 'ping -c 10 172.16.1.1',
+        detail: 'ALERT: 18.4% packet loss detected; RTT spiked from 11ms to 148ms.'
+      },
+      {
+        offsetSec: 5,
+        cmd: 'tracert -d 172.16.1.1',
+        detail: 'Hop 3 (10.12.88.254 • ISP-PEER-B) queuing congestion identified; BGP MED adjusted.'
+      },
+      {
+        offsetSec: 11,
+        cmd: 'netsh interface ip show stats && bgp-failover --prefer PEER-A',
+        detail: 'Traffic rerouted to redundant fiber path; packet loss dropped to 0.00% (RTT 12ms).'
+      },
+      {
+        offsetSec: 18,
+        cmd: 'servicenow --bridge-bridgecall INC004829 --rca ATTACHED',
+        detail: 'Bridge call summary & MTR trace attached; 99.98% SLA preserved.'
+      }
+    ]
+  },
+  ioc: {
+    id: 'ioc',
+    label: 'Threat IOC Quarantine',
+    severity: 'P2 • SEC-OPS',
+    ticketId: 'INC004834',
+    summary: 'SentinelLake feed flagged malicious outbound C2 IP 185.220.101.42',
+    steps: [
+      {
+        offsetSec: 0,
+        cmd: 'sentinel-probe --verify-ioc 185.220.101.42',
+        detail: 'MATCH: Confirmed C2 beacon signature in SentinelLake Parquet & PostgreSQL store.'
+      },
+      {
+        offsetSec: 4,
+        cmd: 'tracert -d 185.220.101.42 && netstat -ano | findstr 185.220',
+        detail: 'Isolated internal host WKSTN-DEL-19 (AD User: svc-batch) attempting TCP/443 egress.'
+      },
+      {
+        offsetSec: 10,
+        cmd: 'firewall-acl --block-dst 185.220.101.42 --ad-reset svc-batch',
+        detail: 'Edge ACL rule applied & Active Directory session token revoked in 1.8s.'
+      },
+      {
+        offsetSec: 16,
+        cmd: 'servicenow --escalate SOC-L2 INC004834 --status CONTAINED',
+        detail: 'Full IOC hash, packet capture & IST timeline exported to SOC L2 queue.'
+      }
+    ]
+  }
+};
+
+function formatISTTime(offsetSeconds = 0) {
+  const now = new Date(Date.now() + offsetSeconds * 1000);
+  return (
+    new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).format(now) + ' IST'
+  );
+}
 
 const POEMS = [
   {
@@ -855,9 +1020,12 @@ export default function App() {
   // Theme State ('dark' | 'light')
   const [theme, setTheme] = useState('dark');
   const isDark = theme === 'dark';
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
-  // Fixed Navbar Frosted Glass Scroll State (`window.scrollY > 24`)
+  // Fixed Navbar Frosted Glass Scroll State (`window.scrollY > 24`) & Reading Progress Bar
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Browser Full-Screen State
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -876,13 +1044,14 @@ export default function App() {
 
   // Interactive Accordion & Diagnostic Simulator States
   const [openAccordion, setOpenAccordion] = useState(0);
-  const [simMode, setSimMode] = useState('noc'); // 'noc' | 'rag' | 'pipeline'
-  const [selectedProjectId, setSelectedProjectId] = useState('praman-rag');
-  const [simTick, setSimTick] = useState(0);
-  const [simFaultInjected, setSimFaultInjected] = useState(false);
+  const [simScenarioId, setSimScenarioId] = useState('dns'); // 'dns' | 'packetloss' | 'ioc'
+  const [selectedProjectId, setSelectedProjectId] = useState('noc-pulse-sentinel');
+  const [simRunCount, setSimRunCount] = useState(1);
+  const [simVisibleSteps, setSimVisibleSteps] = useState(4);
 
   // Poetry Page States
   const [poemFilter, setPoemFilter] = useState('ALL');
+  const [poemFontSize, setPoemFontSize] = useState('md'); // 'sm' | 'md' | 'lg'
   const [copiedId, setCopiedId] = useState(null);
 
   // Floating Pill Navbar Hover Indicator State
@@ -894,14 +1063,17 @@ export default function App() {
   const [hireTrack, setHireTrack] = useState('Network / NOC Support Engineer');
   const [hireNote, setHireNote] = useState('');
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  // Detect scroll position (`window.scrollY > 24`) for frosted glass morphism
+  // Detect scroll position (`window.scrollY > 24`) & 2px top reading progress bar
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct =
+        docHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100))
+          : 0;
+      setScrollProgress(pct);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -975,9 +1147,8 @@ export default function App() {
     };
     setOpenAccordion(accordionMap[domainId] ?? 0);
 
-    if (domainId === 'NOC') setSimMode('noc');
-    else if (domainId === 'AIML') setSimMode('rag');
-    else if (domainId === 'DATA') setSimMode('pipeline');
+    if (domainId === 'NOC') setSimScenarioId('dns');
+    else if (domainId === 'DATA' || domainId === 'AIML') setSimScenarioId('ioc');
   };
 
   // Switch between Portfolio and Dedicated Poetry Page
@@ -997,11 +1168,18 @@ export default function App() {
     setTimeout(() => setCopiedId(null), 1800);
   };
 
-  // Reset simulator state when mode changes
+  // Step-by-step live runbook playback when scenario or run button is triggered
   useEffect(() => {
-    setSimTick(0);
-    setSimFaultInjected(false);
-  }, [simMode]);
+    setSimVisibleSteps(1);
+    const t1 = setTimeout(() => setSimVisibleSteps(2), 320);
+    const t2 = setTimeout(() => setSimVisibleSteps(3), 680);
+    const t3 = setTimeout(() => setSimVisibleSteps(4), 1040);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, [simScenarioId, simRunCount]);
 
   // Close Hire Me Modal & Mobile Menu on Escape key
   useEffect(() => {
@@ -1078,6 +1256,16 @@ export default function App() {
       className={`w-full min-h-screen font-sans-body selection:bg-[#FF2A00] selection:text-white transition-colors duration-300 ${pageSurface}`}
     >
       <style>{EDITORIAL_STYLES}</style>
+
+      {/* =====================================================================
+          TOP 2PX CRIMSON READING PROGRESS BAR
+         ===================================================================== */}
+      <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none">
+        <div
+          style={{ width: `${scrollProgress}%` }}
+          className="h-full bg-[#FF2A00] shadow-[0_0_8px_#FF2A00] transition-[width] duration-75 ease-out"
+        />
+      </div>
 
       {/* =====================================================================
           DESKTOP RIGHT-EDGE SLIDE-OUT "HIRE ME" PILL HANDLE
@@ -1663,9 +1851,42 @@ export default function App() {
                   )
                 )}
               </div>
-              <span className={`text-xs font-mono-code ${textSubtle}`}>
-                Showing {filteredPoems.length} of {POEMS.length} poems
-              </span>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Ambient Reader Font-Size Toggle */}
+                <div
+                  className={`inline-flex items-center gap-1 p-1 rounded-full border text-[11px] font-mono-code ${
+                    isDark
+                      ? 'bg-[#121212] border-white/12'
+                      : 'bg-white border-black/12'
+                  }`}
+                >
+                  <Type className="w-3.5 h-3.5 text-[#FF2A00] ml-2 mr-1" />
+                  {[
+                    { id: 'sm', label: 'A-' },
+                    { id: 'md', label: 'A' },
+                    { id: 'lg', label: 'A+' }
+                  ].map((sz) => (
+                    <button
+                      key={sz.id}
+                      onClick={() => setPoemFontSize(sz.id)}
+                      className={`px-2.5 py-1 rounded-full font-bold transition cursor-pointer ${
+                        poemFontSize === sz.id
+                          ? 'bg-[#FF2A00] text-white'
+                          : isDark
+                          ? 'text-white/70 hover:text-white'
+                          : 'text-black/70 hover:text-black'
+                      }`}
+                    >
+                      {sz.label}
+                    </button>
+                  ))}
+                </div>
+
+                <span className={`text-xs font-mono-code ${textSubtle}`}>
+                  Showing {filteredPoems.length} of {POEMS.length} poems
+                </span>
+              </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
@@ -1689,9 +1910,13 @@ export default function App() {
                     </h2>
 
                     <div
-                      className={`space-y-2.5 text-base sm:text-lg font-serif-display italic leading-relaxed border-l-2 border-[#FF2A00] pl-4 ${
-                        isDark ? 'text-white/90' : 'text-[#111111]/90'
-                      }`}
+                      className={`space-y-2.5 font-serif-display italic leading-relaxed border-l-2 border-[#FF2A00] pl-4 transition-all ${
+                        poemFontSize === 'sm'
+                          ? 'text-sm sm:text-base'
+                          : poemFontSize === 'lg'
+                          ? 'text-lg sm:text-2xl'
+                          : 'text-base sm:text-lg'
+                      } ${isDark ? 'text-white/90' : 'text-[#111111]/90'}`}
                     >
                       {poem.lines.map((line, i) => (
                         <p key={i}>{line}</p>
@@ -1711,7 +1936,9 @@ export default function App() {
                         )
                       }
                       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                        isDark
+                        copiedId === poem.id
+                          ? 'bg-emerald-600 text-white'
+                          : isDark
                           ? 'bg-white/10 hover:bg-[#FF2A00] text-white'
                           : 'bg-black/8 hover:bg-[#FF2A00] text-[#111111] hover:text-white'
                       }`}
@@ -1719,12 +1946,12 @@ export default function App() {
                       {copiedId === poem.id ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
-                          <span>Verse Copied</span>
+                          <span>Poem Copied!</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span>Copy Sher</span>
+                          <span>Copy Poem</span>
                         </>
                       )}
                     </button>
@@ -1743,12 +1970,15 @@ export default function App() {
               HERO SECTION — CRIMSON EDITORIAL MASTHEAD
              =================================================================== */}
           <section className="hero-crimson-surface relative w-full min-h-[calc(100svh-5rem)] flex flex-col justify-between py-10 sm:py-14 px-4 sm:px-8 lg:px-12">
-            {/* Top Role Metadata Strip */}
-            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/95">
-              <span>MCA &apos;26 &amp; BCA &apos;24 • GRAPHIC ERA HILL UNIVERSITY</span>
-              <span className="hidden md:inline">•</span>
-              <span>CHAMBA, HP • OPEN TO NOIDA/NCR, REMOTE &amp; 24×7 SHIFTS</span>
-              <span className="hidden md:inline">•</span>
+            {/* Top Role Metadata Strip + Immediate Joiner Pulsing Status Badge */}
+            <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/95">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/20 text-white font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34D399]" />
+                <span>IMMEDIATE JOINER • NOIDA / DELHI NCR • 24×7 SHIFTS</span>
+              </span>
+              <span className="hidden lg:inline">
+                MCA &apos;26 &amp; BCA &apos;24 • GRAPHIC ERA HILL UNIVERSITY
+              </span>
               <span>{activeDomain.roleTitle.toUpperCase()}</span>
             </div>
 
@@ -1775,7 +2005,7 @@ export default function App() {
 
             {/* Bottom Hero Editorial Grid */}
             <div className="max-w-[1600px] mx-auto w-full pt-6 sm:pt-8 border-t border-white/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-6">
                 <div className="text-[10px] sm:text-[11px] font-mono-code uppercase tracking-[0.16em] text-black/85 font-bold mb-2">
                   ACTIVE TRACK // {activeDomain.headline}
                 </div>
@@ -1784,20 +2014,57 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2 sm:gap-2.5">
+              {/* Hero Quick-Action Buttons: Hire Me, Copy Portfolio Link, Copy Email, GitHub, LeetCode */}
+              <div className="lg:col-span-6 flex flex-wrap lg:justify-end gap-2 sm:gap-2.5">
                 <button
                   onClick={openHireModalWithCurrentTrack}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#080808] hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#080808] hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-lg"
                 >
                   <span>Hire Sumit</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF2A00]" />
                 </button>
-                <a
-                  href="#tracks"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/25 hover:bg-black/40 text-white text-xs font-bold uppercase tracking-wider transition"
+
+                <button
+                  onClick={() =>
+                    handleCopyText(
+                      'hero-portfolio-url',
+                      'https://sumit-raghuvanshi.github.io/'
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/30 hover:bg-black/45 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
                 >
-                  <span>Career Tracks</span>
-                </a>
+                  {copiedId === 'hero-portfolio-url' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-300" />
+                      <span>Link Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy Portfolio Link</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  onClick={() =>
+                    handleCopyText('hero-email', '36sraghuvasnhi@gmail.com')
+                  }
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/30 hover:bg-black/45 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+                >
+                  {copiedId === 'hero-email' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-300" />
+                      <span>Email Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+
                 <a
                   href="https://github.com/sumit-raghuvanshi"
                   target="_blank"
@@ -1807,15 +2074,7 @@ export default function App() {
                   <span>GitHub</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-                <a
-                  href="https://leetcode.com/u/Sumit_Raghuvanshi/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/25 hover:bg-black/40 text-white text-xs font-bold uppercase tracking-wider transition"
-                >
-                  <span>LeetCode (260+)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+
                 <button
                   onClick={() => navigateToPage('poetry')}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#080808] hover:bg-white/90 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
@@ -1998,164 +2257,7 @@ export default function App() {
           </section>
 
           {/* ===================================================================
-              01 // ENGINEERING PROFILE ("ROOT-CAUSE CLARITY")
-             =================================================================== */}
-          <section
-            id="about"
-            className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24 scroll-mt-24"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-start">
-              <div className="lg:col-span-6">
-                <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-4">
-                  01 // ENGINEERING PROFILE
-                </span>
-                <h2 className="font-serif-display text-3xl sm:text-5xl font-black uppercase leading-[1.08] tracking-tight">
-                  BUILT FOR UPTIME,{' '}
-                  <span className="text-[#FF2A00]">ROOT-CAUSE CLARITY</span> &amp;
-                  REAL-TIME PRECISION.
-                </h2>
-                <p className={`mt-6 text-sm sm:text-base leading-relaxed ${textMuted}`}>
-                  MCA (2026) &amp; BCA (2024) alumnus from Graphic Era Hill University,
-                  Dehradun, originally from Chamba, Himachal Pradesh—open to relocation
-                  to Noida/Delhi NCR, remote roles, and 24×7 rotational shifts. Skilled
-                  in CCNA networking fundamentals, TCP/IP, DNS/DHCP, ServiceNow, Active
-                  Directory, and ITIL incident management, backed by a Verzeo Java/Spring
-                  Boot backend internship, Unreal Engine 5 development, 4.5+ years as a
-                  freelance 3D artist, and 260+ LeetCode problems solved.
-                </p>
-
-                {/* Operational & ITSM Skill Badges */}
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {[
-                    'CCNA Certified',
-                    'TCP/IP & DNS/DHCP',
-                    'ServiceNow & ITIL',
-                    'Active Directory',
-                    'Java / Spring Boot (Verzeo)',
-                    'Unreal Engine 5',
-                    '4.5+ Yrs 3D Artist',
-                    'Noida / NCR / 24×7 Shifts'
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className={`px-3 py-1 rounded-full border text-xs font-mono-code ${chipBg}`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* 4 Key Metrics Grid */}
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a
-                  href="https://leetcode.com/u/Sumit_Raghuvanshi/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`border hover:border-[#FF2A00] rounded-2xl p-6 transition group ${cardSurface}`}
-                >
-                  <div
-                    className={`flex items-center justify-between text-xs font-mono-code ${textSubtle}`}
-                  >
-                    <span>LEETCODE</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#FF2A00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                  <div className="mt-3 font-serif-display text-4xl sm:text-5xl font-black">
-                    260<span className="text-[#FF2A00]">+</span>
-                  </div>
-                  <p className={`mt-2 text-xs ${textMuted}`}>
-                    Problems Solved • LC 75 &amp; Top SQL 50 Badges
-                  </p>
-                </a>
-
-                <div className={`border rounded-2xl p-6 ${cardSurface}`}>
-                  <div className={`text-xs font-mono-code ${textSubtle}`}>
-                    3D &amp; UE5 EXP
-                  </div>
-                  <div className="mt-3 font-serif-display text-4xl sm:text-5xl font-black">
-                    4.5<span className="text-[#FF2A00]">Y</span>
-                  </div>
-                  <p className={`mt-2 text-xs ${textMuted}`}>
-                    Freelance 3D Artist &amp; Unreal Engine 5 Developer
-                  </p>
-                </div>
-
-                <div className={`border rounded-2xl p-6 ${cardSurface}`}>
-                  <div className={`text-xs font-mono-code ${textSubtle}`}>
-                    EDUCATION
-                  </div>
-                  <div className="mt-3 font-serif-display text-3xl sm:text-4xl font-black">
-                    MCA <span className="text-[#FF2A00]">&apos;26</span>
-                  </div>
-                  <p className={`mt-2 text-xs ${textMuted}`}>
-                    &amp; BCA &apos;24 • Graphic Era Hill University, Dehradun
-                  </p>
-                </div>
-
-                <div className={`border rounded-2xl p-6 ${cardSurface}`}>
-                  <div className={`text-xs font-mono-code ${textSubtle}`}>
-                    NOC &amp; ITSM READINESS
-                  </div>
-                  <div className="mt-3 font-serif-display text-4xl sm:text-5xl font-black">
-                    24<span className="text-[#FF2A00]">/7</span>
-                  </div>
-                  <p className={`mt-2 text-xs ${textMuted}`}>
-                    ServiceNow, Active Directory, ITIL &amp; P1/P2 Triage
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 5 Custom Technical Domain Cards */}
-            <div className="mt-14 sm:mt-16">
-              <div className="flex items-center justify-between mb-6">
-                <span
-                  className={`text-xs font-mono-code uppercase tracking-[0.22em] ${textSubtle}`}
-                >
-                  FIVE CORE TECHNICAL DOMAINS // ARCHITECTURE SCHEMATICS
-                </span>
-                <span className="hidden sm:inline text-xs font-mono-code text-[#FF2A00]">
-                  CLICK TO INSPECT ↓
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                {DOMAIN_PILLARS.map((pillar, idx) => (
-                  <button
-                    key={pillar.id}
-                    onClick={() => {
-                      setOpenAccordion(idx);
-                      document
-                        .getElementById('matrix')
-                        ?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className={`text-left border hover:border-[#FF2A00] rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group ${cardSurface}`}
-                  >
-                    <div className="h-32 w-full rounded-xl overflow-hidden border border-white/10 bg-[#0A0A0A]">
-                      <DomainSchematic domainId={pillar.id} />
-                    </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className="text-[10px] font-mono-code text-[#FF2A00] font-bold">
-                        {pillar.num} // DOMAIN
-                      </span>
-                      <ArrowUpRight
-                        className={`w-3.5 h-3.5 group-hover:text-[#FF2A00] transition ${textSubtle}`}
-                      />
-                    </div>
-                    <h3 className="mt-1 font-serif-display text-base font-bold">
-                      {pillar.title}
-                    </h3>
-                    <p className={`mt-1 text-[11px] line-clamp-1 ${textMuted}`}>
-                      {pillar.subtitle}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ===================================================================
-              02 // TECHNICAL MATRIX & LIVE DIAGNOSTIC SIMULATOR
+              02 // TECHNICAL MATRIX & L1 DIAGNOSTIC & NOC TRIAGE SIMULATOR
              =================================================================== */}
           <section
             id="matrix"
@@ -2165,22 +2267,25 @@ export default function App() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
                 <div>
                   <span className="text-xs font-mono-code uppercase tracking-[0.25em] text-[#FF2A00] block mb-3">
-                    02 // TECHNICAL MATRIX &amp; LIVE DIAGNOSTIC SIMULATOR
+                    02 // TECHNICAL MATRIX &amp; L1 DIAGNOSTIC CONSOLE
                   </span>
                   <h2 className="font-serif-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
-                    OPERATIONAL MATRIX &amp;{' '}
-                    <span className="text-[#FF2A00]">DIAGNOSTIC PROBE</span>
+                    L1 DIAGNOSTIC &amp;{' '}
+                    <span className="text-[#FF2A00]">NOC TRIAGE SIMULATOR</span>
                   </h2>
                 </div>
                 <p className={`text-xs sm:text-sm max-w-md ${textMuted}`}>
-                  Inspect domain capabilities and run live diagnostic probes across
-                  NOC Network Triage, Praman-RAG Citations, and SentinelLake Pipelines.
+                  Trigger live NOC incident alerts below to inspect step-by-step{' '}
+                  <code className="text-[#FF2A00]">ping</code>,{' '}
+                  <code className="text-[#FF2A00]">nslookup</code>,{' '}
+                  <code className="text-[#FF2A00]">tracert</code>, and ITIL P2
+                  runbook logs timestamped in IST.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left 6 Cols: Expandable Technical Matrix Accordion */}
-                <div className="lg:col-span-6 space-y-3">
+                {/* Left 5 Cols: Expandable Technical Matrix Accordion */}
+                <div className="lg:col-span-5 space-y-3">
                   {DOMAIN_PILLARS.map((item, idx) => {
                     const isOpen = openAccordion === idx;
                     return (
@@ -2255,195 +2360,128 @@ export default function App() {
                   })}
                 </div>
 
-                {/* Right 6 Cols: Interactive Network / RAG / Pipeline Diagnostic Simulator */}
+                {/* Right 7 Cols: Interactive L1 Diagnostic & NOC Triage Simulator */}
                 <div
-                  className={`lg:col-span-6 border rounded-3xl p-5 sm:p-7 transition-colors ${cardSurface}`}
+                  className={`lg:col-span-7 border rounded-3xl p-5 sm:p-7 transition-colors ${cardSurface}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                     <div className="flex items-center gap-2">
                       <Terminal className="w-4 h-4 text-[#FF2A00]" />
                       <span className="text-xs font-mono-code font-bold uppercase tracking-wider">
-                        LIVE DIAGNOSTIC SIMULATOR
+                        L1 DIAGNOSTIC &amp; NOC TRIAGE CONSOLE
                       </span>
                     </div>
 
-                    {/* Simulator Mode Switcher */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {[
-                        { id: 'noc', label: 'NOC / BGP' },
-                        { id: 'rag', label: 'Praman-RAG' },
-                        { id: 'pipeline', label: 'SentinelLake' }
-                      ].map((mode) => (
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-code text-emerald-500 font-bold">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>IST TELEMETRY ACTIVE</span>
+                    </span>
+                  </div>
+
+                  {/* 3 Simulated Incident Alert Trigger Buttons */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+                    {Object.values(NOC_TRIAGE_SCENARIOS).map((scenario) => {
+                      const active = simScenarioId === scenario.id;
+                      return (
                         <button
-                          key={mode.id}
-                          onClick={() => setSimMode(mode.id)}
-                          className={`px-3 py-1 rounded-full text-[11px] font-mono-code font-bold transition cursor-pointer ${
-                            simMode === mode.id
-                              ? 'bg-[#FF2A00] text-white'
+                          key={scenario.id}
+                          onClick={() => {
+                            setSimScenarioId(scenario.id);
+                            setSimRunCount((c) => c + 1);
+                          }}
+                          className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
+                            active
+                              ? 'bg-[#FF2A00] border-[#FF2A00] text-white shadow-[0_8px_22px_rgba(255,42,0,0.28)]'
                               : isDark
-                              ? 'bg-white/8 text-white/70 hover:text-white'
-                              : 'bg-black/6 text-[#111111]/75 hover:text-[#111111]'
+                              ? 'bg-[#161616] border-white/10 text-white/80 hover:border-[#FF2A00]/60'
+                              : 'bg-[#F7F6F2] border-black/10 text-[#111111]/85 hover:border-[#FF2A00]/60'
                           }`}
                         >
-                          {mode.label}
+                          <div className="flex items-center justify-between text-[10px] font-mono-code font-bold">
+                            <span>{scenario.severity}</span>
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="mt-1 text-xs font-bold leading-snug">
+                            {scenario.label}
+                          </div>
                         </button>
-                      ))}
-                    </div>
+                      );
+                    })}
                   </div>
 
-                  {/* Terminal Screen */}
-                  <div className="rounded-2xl bg-[#080808] text-white border border-white/15 overflow-hidden shadow-inner">
-                    <div className="px-4 py-3 bg-[#121212] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF2A00]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                        <span className="ml-1.5 text-[11px] font-mono-code text-white/65">
-                          {simMode}-diagnostic.probe
-                        </span>
+                  {/* Terminal Output Screen */}
+                  {(() => {
+                    const currentScenario =
+                      NOC_TRIAGE_SCENARIOS[simScenarioId] ||
+                      NOC_TRIAGE_SCENARIOS.dns;
+                    return (
+                      <div className="rounded-2xl bg-[#080808] text-white border border-white/15 overflow-hidden shadow-inner">
+                        <div className="px-4 py-3 bg-[#121212] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#FF2A00]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                            <span className="ml-1.5 text-[11px] font-mono-code text-white/75">
+                              noc-pulse-sentinel // {currentScenario.ticketId}
+                            </span>
+                          </div>
+
+                          <button
+                            onClick={() => setSimRunCount((c) => c + 1)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FF2A00] hover:bg-[#e02400] text-white text-[11px] font-mono-code font-bold transition cursor-pointer"
+                          >
+                            <Play className="w-3 h-3" />
+                            <span>Re-Run Runbook #{simRunCount}</span>
+                          </button>
+                        </div>
+
+                        <div className="p-4 sm:p-5 font-mono-code text-xs space-y-3">
+                          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 font-bold">
+                              <Activity className="w-4 h-4 text-[#FF2A00] shrink-0" />
+                              <span>ALERT: {currentScenario.summary}</span>
+                            </span>
+                            <span className="text-[10px] text-white/70">
+                              {formatISTTime(0)}
+                            </span>
+                          </div>
+
+                          <div className="space-y-2.5">
+                            {currentScenario.steps
+                              .slice(0, simVisibleSteps)
+                              .map((step, index) => {
+                                const isFinalStep =
+                                  index === currentScenario.steps.length - 1;
+                                return (
+                                  <div
+                                    key={`${simScenarioId}-${simRunCount}-${index}`}
+                                    className="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-1"
+                                  >
+                                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                                      <span className="text-[#FF2A00] font-bold">
+                                        [{formatISTTime(step.offsetSec)}] $ {step.cmd}
+                                      </span>
+                                      <span
+                                        className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                                          isFinalStep
+                                            ? 'bg-emerald-500/20 text-emerald-300'
+                                            : 'bg-white/10 text-white/75'
+                                        }`}
+                                      >
+                                        {isFinalStep ? 'RESOLVED' : `STEP 0${index + 1}`}
+                                      </span>
+                                    </div>
+                                    <div className="text-white/85 leading-relaxed">
+                                      {step.detail}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                          </div>
+                        </div>
                       </div>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => setSimFaultInjected((prev) => !prev)}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono-code transition cursor-pointer ${
-                            simFaultInjected
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-amber-500/20 text-amber-300'
-                          }`}
-                        >
-                          <AlertTriangle className="w-3 h-3" />
-                          <span>
-                            {simFaultInjected ? 'RCA Resolved' : 'Simulate Alert'}
-                          </span>
-                        </button>
-
-                        <button
-                          onClick={() => setSimTick((prev) => prev + 1)}
-                          className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#FF2A00] hover:bg-[#e02400] text-white text-[11px] font-mono-code font-bold transition cursor-pointer"
-                        >
-                          <Play className="w-3 h-3" />
-                          <span>Run Probe #{simTick + 1}</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="p-4 sm:p-5 font-mono-code text-xs space-y-3 overflow-x-auto">
-                      {simMode === 'noc' && (
-                        <>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className={`inline-flex items-center gap-1.5 ${
-                                simFaultInjected
-                                  ? 'text-amber-300'
-                                  : 'text-emerald-400'
-                              }`}
-                            >
-                              <Activity className="w-4 h-4 shrink-0" />
-                              {simFaultInjected
-                                ? 'P2 ALERT: BGP FLAP DETECTED -> FAILOVER ACTIVE'
-                                : 'CORE-EDGE LINK [HEALTHY • SLA 99.98%]'}
-                            </span>
-                            <span className="text-white/60">
-                              RTT: {11 + (simTick % 4)}ms
-                            </span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-white/5 text-white/85 space-y-1">
-                            <div>
-                              $ traceroute 10.240.12.1 --probe #{simTick + 1}
-                            </div>
-                            <div className="text-white/65">
-                              [DNS/DHCP] Resolver 10.240.0.2 responded in 3.2ms (NOERROR)
-                            </div>
-                            <div className="text-[#FF2A00]">
-                              [SERVICENOW] Ticket INC00{4190 + simTick} • ITIL RCA Logged
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-3 gap-2 text-center">
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">PACKET LOSS</div>
-                              <div className="text-emerald-400 font-bold mt-0.5">
-                                {simFaultInjected ? '0.04%' : '0.00%'}
-                              </div>
-                            </div>
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">AD AUTH</div>
-                              <div className="text-white font-bold mt-0.5">LDAP OK</div>
-                            </div>
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">SHIFT WATCH</div>
-                              <div className="text-[#FF2A00] font-bold mt-0.5">24×7</div>
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {simMode === 'rag' && (
-                        <>
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-emerald-400">
-                            <span className="inline-flex items-center gap-1.5">
-                              <ShieldCheck className="w-4 h-4 shrink-0" />
-                              PRAMAN-RAG CITATION VERIFIER [CLLMSP GUARD]
-                            </span>
-                            <span>
-                              Score: {(97.6 + (simTick % 3) * 0.5).toFixed(1)}%
-                            </span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-white/5 text-white/85">
-                            Query #{simTick + 1}: &quot;Verify BGP route-flap escalation SOP&quot;
-                          </div>
-                          <div className="grid grid-cols-3 gap-2 text-center">
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">BM25 LEXICAL</div>
-                              <div className="text-white font-bold mt-0.5">0.91</div>
-                            </div>
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">DENSE VECTOR</div>
-                              <div className="text-[#FF2A00] font-bold mt-0.5">0.95</div>
-                            </div>
-                            <div className="p-2.5 rounded-lg bg-[#111] border border-white/10">
-                              <div className="text-[10px] text-white/50">CITATIONS</div>
-                              <div className="text-emerald-400 font-bold mt-0.5">
-                                [DOC-1, DOC-4]
-                              </div>
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {simMode === 'pipeline' && (
-                        <>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className={
-                                simFaultInjected
-                                  ? 'text-amber-300'
-                                  : 'text-emerald-400'
-                              }
-                            >
-                              <Server className="w-4 h-4 inline mr-1.5" />
-                              Airflow DAG: sentinellake_etl [
-                              {simFaultInjected ? 'SELF-HEALING RETRY' : 'HEALTHY'}]
-                            </span>
-                            <span className="text-white/60">
-                              {1520 + simTick * 85} IOCs/sec
-                            </span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-white/5 text-white/80 space-y-1">
-                            <div>
-                              [KAFKA] Topic `threat-feeds` offset #{4910 + simTick * 14}
-                            </div>
-                            <div>
-                              [PYSPARK] Schema check &amp; deduplication passed (99.97%)
-                            </div>
-                            <div className="text-[#FF2A00]">
-                              [AWS S3 + POSTGRES] Parquet Lakehouse synced
-                            </div>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                    );
+                  })()}
                 </div>
               </div>
             </div>
@@ -2603,6 +2641,15 @@ export default function App() {
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-mono-code">
                     <a
+                      href="https://github.com/sumit-raghuvanshi/noc-pulse-sentinel"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
+                    >
+                      <span>NOC Pulse Sentinel</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
+                    </a>
+                    <a
                       href="https://github.com/sumit-raghuvanshi/praman-rag"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2630,7 +2677,7 @@ export default function App() {
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2A00]" />
                     </a>
                     <a
-                      href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7"
+                      href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`px-3 py-1.5 rounded-xl border hover:border-[#FF2A00] transition inline-flex items-center gap-1.5 ${innerCardSurface}`}
@@ -2659,6 +2706,8 @@ export default function App() {
               isDark ? 'text-white/80' : 'text-[#111111]/85'
             }`}
           >
+            <span>NOC PULSE SENTINEL (IST TELEMETRY)</span>
+            <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>PRAMAN-RAG HYBRID AI</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SENTINELLAKE THREAT PIPELINE</span>
@@ -2670,6 +2719,8 @@ export default function App() {
             <span>260+ LEETCODE SOLVED</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             {/* Duplicate seamless track */}
+            <span>NOC PULSE SENTINEL (IST TELEMETRY)</span>
+            <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>PRAMAN-RAG HYBRID AI</span>
             <span className="w-2 h-2 rounded-full bg-[#FF2A00]" />
             <span>SENTINELLAKE THREAT PIPELINE</span>
@@ -2794,6 +2845,14 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white">
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <a
+                  href="https://github.com/sumit-raghuvanshi/noc-pulse-sentinel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 rounded-full bg-black/25 hover:bg-black/40 transition font-medium"
+                >
+                  NOC Pulse Sentinel
+                </a>
+                <a
                   href="https://github.com/sumit-raghuvanshi/praman-rag"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -2826,7 +2885,7 @@ export default function App() {
                   LeetCode
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7"
+                  href="https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1 rounded-full bg-black/25 hover:bg-black/40 transition font-medium"
