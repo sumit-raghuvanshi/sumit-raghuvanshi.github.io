@@ -1,7 +1,5 @@
 # Sumit Raghuvanshi — Portfolio
 
-🌐 **Live Website:** [https://sumit-raghuvanshi.github.io/](https://sumit-raghuvanshi.github.io/)
-
 Personal editorial portfolio showcasing my work across **Network & NOC Operations**, **Data Engineering**, **Full-Stack Software Development**, **AI/RAG Systems**, and **3D / Unreal Engine 5**.
 
 ---
