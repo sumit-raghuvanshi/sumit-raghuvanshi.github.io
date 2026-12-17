@@ -28,7 +28,6 @@ Personal editorial portfolio showcasing my work across **Network & NOC Operation
 ---
 
 ### 📫 Connect With Me
-- **Portfolio:** [sumit-raghuvanshi.github.io](https://sumit-raghuvanshi.github.io/)
 - **LinkedIn:** [linkedin.com/in/sumit-raghuvanshi-75a3253a7](https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7)
 - **LeetCode:** [leetcode.com/u/Sumit_Raghuvanshi](https://leetcode.com/u/Sumit_Raghuvanshi/)
 - **Email:** 36sraghuvasnhi@gmail.com
